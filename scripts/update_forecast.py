@@ -17,6 +17,8 @@ See data/SCHEMA.md for the file format.
 """
 import argparse, time, os, datetime as dt, html, json, math, re, sys, urllib.request
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tides as tides_mod  # noqa: E402
 
 TZ = ZoneInfo("Pacific/Auckland")
 UA = "snells-beach-site/1.0 github.com/sjurgis/snells-beach"
@@ -108,120 +110,29 @@ def sky(symbol):
     return None
 
 
-def parse_tides(page, year, month):
-    """Return {date: [ {time, type, heightM} ]} from the tides4fishing monthly table."""
-    t = re.sub(r"(?s)<script.*?</script>|<style.*?</style>", "", page)
-    t = html.unescape(re.sub(r"<[^>]+>", "\n", t))
-    toks = [x.strip() for x in t.splitlines() if x.strip()]
-    start = toks.index("SOLUNAR ACTIVITY", toks.index("TIDES FOR MAHURANGI"))
-    toks = toks[start:]
-    days, i = {}, 0
-    wd = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
-    while i < len(toks) - 1:
-        if toks[i].isdigit() and toks[i + 1] in wd:
-            day = int(toks[i]); i += 2
-            times, j = [], i
-            while j < len(toks) - 1:
-                m = re.fullmatch(r"(\d{1,2}):(\d{2})", toks[j])
-                if m and toks[j + 1] in ("am", "pm"):
-                    h = int(m.group(1)) % 12 + (12 if toks[j + 1] == "pm" else 0)
-                    hm = f"{h:02d}:{m.group(2)}"
-                    if j + 3 < len(toks) and re.fullmatch(r"\d+\.\d+", toks[j + 2]) and toks[j + 3] == "m":
-                        times.append((hm, float(toks[j + 2]))); j += 4
-                    else:
-                        times.append((hm, None)); j += 2
-                else:
-                    break
-            tides = [(hm, h) for hm, h in times if h is not None]   # first two are sunrise/sunset
-            key = dt.date(year, month, day)
-            if key in days:          # the page repeats day rows in later sections: first table wins
-                break
-            days[key] = tides
-            i = j
-        else:
-            i += 1
-    allh = [h for v in days.values() for _, h in v]
-    mid = (max(allh) + min(allh)) / 2
-    return {d: [{"time": hm, "type": "high" if h > mid else "low", "heightM": h} for hm, h in v]
-            for d, v in days.items()}
-
-
 TIDE_TRIES = 3
-HALF_TIDE = dt.timedelta(hours=6, minutes=12, seconds=37)   # mean semidiurnal half-cycle (M2 / 2)
 
 
-def get_retry(url, tries=TIDE_TRIES, raw=True):
-    """GET with a short backoff; tides4fishing sometimes resets the TLS connection."""
+def fetch_page(url, data=None, tries=TIDE_TRIES):
+    """GET (or form POST) with a short backoff; tides4fishing sometimes resets the TLS connection."""
     errs = []
     for i in range(tries):
         try:
-            return get(url, raw=raw), errs
+            req = urllib.request.Request(url, data=data.encode() if data else None, headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8", "ignore")
         except Exception as e:  # noqa: BLE001 - network errors of every kind
             errs.append(f"{type(e).__name__}: {e}"[:160])
             if i < tries - 1: time.sleep(3 * (i + 1))
     raise RuntimeError("; ".join(errs))
 
 
-def previous_tides(path):
-    """{date: [tides]} from the last forecast.json we wrote (still valid for the days it covers)."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            old = json.load(f)
-        return {dt.date.fromisoformat(d["date"]): d["tides"] for d in old.get("days", [])
-                if isinstance(d.get("tides"), list) and len(d["tides"]) >= 2 and d.get("tidesSource", "tides4fishing") != "computed"}
-    except Exception:  # noqa: BLE001
-        return {}
-
-
-def extrapolate_tides(known, want):
-    """Rough fallback: carry the last known high/low sequence forward one half tide-cycle at a time.
-    Accurate to ~15-30 min for a few days; flagged as 'computed' so it's obvious."""
-    ev = sorted((dt.datetime.combine(d, dt.time.fromisoformat(t["time"])), t["type"], t["heightM"])
-                for d, ts in known.items() for t in ts)
-    if len(ev) < 2: return {}
-    out, last_day = {}, max(want)
-    while ev[-1][0].date() <= last_day:
-        t, typ, _ = ev[-1]
-        ev.append((t + HALF_TIDE, "low" if typ == "high" else "high", ev[-2][2]))
-    for t, typ, h in ev:
-        if t.date() in want and t.date() not in known:
-            out.setdefault(t.date(), []).append({"time": t.strftime("%H:%M"), "type": typ, "heightM": h})
-    return {d: ts for d, ts in out.items() if len(ts) >= 2}
-
-
-def fetch_tides(dates, start, end, out_path, now):
-    """Tides never abort the run: retry, then previous forecast.json, then a computed extrapolation."""
-    log = {"source": "tides4fishing", "url": TIDE_URL, "at": now.replace(microsecond=0).isoformat(), "ok": False}
-    tides = {}
-    months = sorted({(d.year, d.month) for d in dates + [start - dt.timedelta(days=1), end + dt.timedelta(days=1)]})
-    try:
-        page, errs = get_retry(TIDE_URL)
-        log["attempts"] = len(errs) + 1
-        tides.update(parse_tides(page, *months[0]))
-        log["ok"] = True
-    except Exception as e:  # noqa: BLE001
-        log["attempts"] = TIDE_TRIES; log["error"] = str(e)[:300]
-        print("warning: tides4fishing failed:", e, file=sys.stderr)
-    if log["ok"]:
-        for y, m in months[1:]:
-            if not all(d in tides for d in dates):
-                try:
-                    tides.update(parse_tides(get_retry(f"{TIDE_URL}/forecast/{y}-{m:02d}")[0], y, m))  # best effort
-                except Exception as e:  # noqa: BLE001
-                    print("warning: tides for", y, m, e, file=sys.stderr)
-    src = {d: "tides4fishing" for d in tides}
-    missing = [d for d in dates if len(tides.get(d, [])) < 2]
-    if missing:
-        prev = previous_tides(out_path)
-        for d in missing:
-            if d in prev: tides[d] = prev[d]; src[d] = "previous"
-        still = {d for d in dates if len(tides.get(d, [])) < 2}
-        if still:
-            base = {d: ts for d, ts in {**prev, **{d: tides[d] for d in tides}}.items() if len(ts) >= 2}
-            for d, ts in extrapolate_tides(base, still).items():
-                tides[d] = ts; src[d] = "computed"
-        log["fallback"] = {str(d): src.get(d, "none") for d in missing}
-    return tides, {**log, "bySource": {str(d): src.get(d, "none") for d in dates}}
+def fetch_tides(dates, out_path, now):
+    """Tides never abort the run (see tides.py for the fallback order)."""
+    cache = os.path.join(os.path.dirname(os.path.abspath(out_path)), "tide_cache.json")
+    return tides_mod.get_tides(dates, TIDE_URL, fetch_page, cache, out_path, now,
+                               scrape_enabled=not os.environ.get("TIDES_OFFLINE"))
 
 
 def main():
@@ -266,7 +177,7 @@ def main():
               f"&timezone=Pacific%2FAuckland&start_date={start}&end_date={end}")
     inner, open_ = mar[0]["hourly"], mar[1]["hourly"]
 
-    tides, tide_log = fetch_tides(dates, start, end, a.out, now)
+    tides, tide_log = fetch_tides(dates, a.out, now)
 
     def wmo_sky(code):
         if code is None: return None
@@ -351,7 +262,7 @@ def main():
                "airMaxC": om["daily"]["temperature_2m_max"][di_om],
                "waterTempC": round(sum(sst) / len(sst), 1) if sst else None,
                "tides": tides.get(d, []),
-               **({"tidesSource": tide_log["bySource"][str(d)]} if tide_log["bySource"].get(str(d)) not in ("tides4fishing", None) else {}),
+               **({"tidesSource": tide_log["bySource"][str(d)]} if tide_log["bySource"].get(str(d)) in ("previous", "computed") else {}),
                "slots": slots, "swell": swell}
         if d.weekday() >= 5:
             day["traffic"] = {"level": "busy",
@@ -370,8 +281,9 @@ def main():
              "issued": dt.datetime.fromisoformat(met["properties"]["meta"]["updated_at"].replace("Z", "+00:00")).astimezone(TZ).replace(microsecond=0).isoformat()},
             {"what": "Wind (blended), gusts, rain chance, sun, UV index", "name": "Open-Meteo forecast (best match)", "url": f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"},
             {"what": "Swell & sea temp", "name": "Open-Meteo Marine (Kawau Bay; off Te Ārai)", "url": "https://open-meteo.com/en/docs/marine-weather-api"},
-            {"what": "Tides", "name": "tides4fishing Mahurangi Harbour" + ("" if tide_log["ok"] else
-                     " (site unreachable this run: using the last good table" + (", some days estimated" if "computed" in tide_log["bySource"].values() else "") + ")"),
+            {"what": "Tides", "name": "tides4fishing Mahurangi Harbour" + (
+                     " (some days estimated from the harbour's tide pattern)" if "computed" in tide_log["bySource"].values() else
+                     " (site unreachable this run: using the saved table)" if "previous" in tide_log["bySource"].values() else ""),
              "url": TIDE_URL},
         ],
         "days": days,
