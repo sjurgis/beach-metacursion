@@ -44,8 +44,8 @@ Beaches without a slug in `beaches.json` are not monitored by Safeswim.
 | `sunrise`, `sunset` | `"HH:MM"` | yes | local times; slots outside daylight are ignored for picks |
 | `airMaxC` | number | no | daily max air temp °C |
 | `waterTempC` | number | no | sea surface temp °C (daytime mean, Kawau Bay) |
-| `tides` | array | yes | every high/low turn that day **in time order, alternating**: `{ "time": "06:59", "type": "high", "heightM": 2.7 }`. Mahurangi Harbour. At least 2. |
-| `tidesSource` | string | no | only when the tide site failed: `"previous"` (real tides4fishing values saved earlier in `data/tide_cache.json`, or the last forecast.json) or `"computed"` (harmonic prediction fitted to the saved table, typically within ~5–15 min; last resort: last known turns carried forward by half tide-cycles). Absent = fresh from tides4fishing. |
+| `tides` | array | yes | every high/low turn that day **in time order, alternating**: `{ "time": "06:59", "type": "high", "heightM": 2.7 }`. Mahurangi Harbour. At least 2. Primary source: LINZ official tide tables (see "Tides" below). |
+| `tidesSource` | string | no | where the day's tides came from: `"official"` (LINZ tide tables, the normal case), `"tides4fishing"` (fresh scrape, only when LINZ data is missing for that date), `"previous"` (real tides4fishing values saved earlier in `data/tide_cache.json`, or the last forecast.json), `"computed"` (harmonic prediction fitted to the saved table, typically within ~5–15 min; last resort: last known turns carried forward by half tide-cycles). Absent = treat as `"official"`/fresh (older files). |
 | `slots` | array | yes | weather **every hour** `06:00`–`20:00`, in time order (at least 2, at least one in daylight). The page scores each hour, so hourly data gives the best windows and the now-vs-later timeline. |
 | `swell` | array | yes | sea state at `06:00, 09:00, 12:00, 15:00, 18:00` (at least 1). The nearest entry to each slot is used. |
 | `traffic` | object | no | `{ "level": "light" \| "moderate" \| "busy", "note": "short text" }`. Put it on Saturdays, Sundays and public holidays (Labour Day = 4th Monday of October). Its presence turns on the Matakana chip and a small score penalty for beaches through Matakana; weekends get the chip even without it. It is a heuristic note, not live traffic. |
@@ -99,7 +99,7 @@ swell_wave_direction, wave_height, wave_period, wave_direction, sea_surface_temp
   "sources": [
     {"what": "Wind & weather", "name": "met.no Locationforecast", "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-36.42&lon=174.73"},
     {"what": "Swell & sea temp", "name": "Open-Meteo Marine", "url": "https://open-meteo.com/en/docs/marine-weather-api"},
-    {"what": "Tides", "name": "tides4fishing Mahurangi Harbour", "url": "https://tides4fishing.com/nz/auckland/mahurangi-harbour"}
+    {"what": "Tides", "name": "LINZ official tide tables (Auckland), adjusted for Mahurangi Harbour", "url": "https://www.linz.govt.nz/products-services/tides-and-tidal-streams"}
   ],
   "days": [
     {
@@ -162,10 +162,34 @@ Written by `scripts/observations.py` each run; omitted when nothing fresh (≤ 9
 
 `data/live.txt` gets one plain-text line summarising the same readings, for the hourly message to quote.
 
+## Tides (`data/linz/`, `scripts/linz_tides.py`)
+
+Official, offline, no scraping. `data/linz/Auckland-{YEAR}.csv` are LINZ's daily tide predictions for Auckland (standard
+port), downloaded from `https://static.charts.linz.govt.nz/tide-tables/maj-ports/csv/Auckland%20{YEAR}.csv`. Rows:
+`day, weekday, month, year, then up to four (HH:MM, height m)` in local Standard/Daylight clock time, **no high/low label**
+(so a 25-hour day, when daylight saving ends, has five turns). `linz_tides.py` works out high vs low by comparing each
+turn with its neighbours (across day and year edges), then applies LINZ's published secondary-port method for Mahurangi
+Harbour (`data/linz/NZNA_Secondary-ports-2026-27.csv`): time = Auckland time + mean time difference (high −10 min,
+low 0), height = 1.7 + 0.89 × (Auckland height − 1.94), rounded to 0.1 m like the source. A turn shifted across midnight
+moves to the neighbouring day. Dates are only published when the stored years cover the day before and after
+(2026-01-02 … 2028-12-30 today).
+
+**Add the next year before it runs out:** download `Auckland%20{YEAR+1}.csv` to `data/linz/Auckland-{YEAR+1}.csv`
+(a yearly job; the run warns in `fetchLog` and `validate.py` once fewer than 90 days remain). If the secondary-port
+table is re-issued, recheck the Mahurangi row (6398) against the constants at the top of `linz_tides.py`;
+`scripts/test_tides.py` fails if they differ from the committed table.
+
+Fallback order per day: LINZ → fresh tides4fishing scrape → `data/tide_cache.json` ("previous") → harmonic ("computed") →
+last forecast → carry-forward. The tides4fishing scrape still runs every refresh: it keeps the cache fresh and is compared
+with the official turns (warning only, never changes what is published).
+
 ## `fetchLog` (optional, top level) — forecast fetch audit
 
-Array of fetch records from `update_forecast.py`. Today one entry for tides:
-`{ "source": "tides4fishing", "url", "at", "ok": bool, "attempts": n, "error"?: "...", "fallback"?: {date: "previous"|"computed"|"none"}, "bySource": {date: "tides4fishing"|"previous"|"computed"|"none"} }`.
+Array of fetch records from `update_forecast.py`; tides write two:
+
+1. LINZ (primary): `{ "source": "LINZ", "role": "primary", "at", "ok": bool, "years": [2026, …], "through": "YYYY-MM-DD", "daysLeft": n, "warning"?: "...", "error"?: "...", "crossCheck"?: {days, turns, unmatched, meanMinDiff, meanAbsMinDiff, maxAbsMinDiff, meanHeightDiffM, meanAbsHeightDiffM, maxAbsHeightDiffM, over30min?} }` (`crossCheck` compares the published days with the scrape; minutes/heights are scrape minus official). `ok` is false if any requested date lacks official data.
+2. tides4fishing (cross-check / fallback): `{ "source": "tides4fishing", "role": "cross-check", "url", "at", "ok": bool, "error"?: "...", "fallback"?: {date: source}, "bySource": {date: "official"|"tides4fishing"|"previous"|"computed"|"none"} }`. `fallback` lists the days **not** from LINZ. A failing scrape is not a publishing failure while `bySource` says `official`.
+
 A failed tide fetch never stops the run; the forecast and live readings still update.
 
 ## data/summary.json (wall screen)

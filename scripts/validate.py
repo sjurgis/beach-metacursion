@@ -67,6 +67,8 @@ def check_forecast(fc):
             for k in ("what", "name"):
                 if not isinstance(s.get(k), str) or not s.get(k): err(f"sources[{i}].{k}: required string")
             if "url" in s and not str(s["url"]).startswith("http"): err(f"sources[{i}].url: must be http(s)")
+    for lg in fc.get("fetchLog") or []:
+        if isinstance(lg, dict) and lg.get("source") == "LINZ" and lg.get("warning"): warn(f"fetchLog LINZ: {lg['warning']}")
     days = fc.get("days")
     if not isinstance(days, list) or not days: err("days: need a non-empty list"); return
     if len(days) < 2: warn("days: only one day; the 'next days' strip will be empty")
@@ -84,8 +86,9 @@ def check_forecast(fc):
         if sr is not None and ss is not None and not sr < ss: err(f"{w}: sunrise must be before sunset")
         num(d.get("airMaxC"), -5, 40, f"{w}.airMaxC", required=False)
         num(d.get("waterTempC"), 5, 30, f"{w}.waterTempC", required=False)
-        if d.get("tidesSource") not in (None, "previous", "computed"): err(f"{w}.tidesSource: 'previous' | 'computed' if present")
-        elif d.get("tidesSource") == "computed": warnings.append(f"{w}: tides estimated (tide site unreachable)")
+        if d.get("tidesSource") not in (None, "official", "tides4fishing", "previous", "computed"): err(f"{w}.tidesSource: 'official' | 'tides4fishing' | 'previous' | 'computed' if present")
+        elif d.get("tidesSource") == "computed": warnings.append(f"{w}: tides estimated (official LINZ tables and tide site both unavailable)")
+        elif d.get("tidesSource") in ("tides4fishing", "previous"): warnings.append(f"{w}: tides not from the LINZ official tables ({d['tidesSource']})")
         tides = d.get("tides")
         if not isinstance(tides, list) or len(tides) < 2:
             err(f"{w}.tides: need at least 2 tide turns (high/low)")

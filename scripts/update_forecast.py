@@ -131,8 +131,9 @@ def fetch_page(url, data=None, tries=TIDE_TRIES):
 def fetch_tides(dates, out_path, now):
     """Tides never abort the run (see tides.py for the fallback order)."""
     cache = os.path.join(os.path.dirname(os.path.abspath(out_path)), "tide_cache.json")
+    linz_dir = os.path.join(os.path.dirname(os.path.abspath(out_path)), "linz")
     return tides_mod.get_tides(dates, TIDE_URL, fetch_page, cache, out_path, now,
-                               scrape_enabled=not os.environ.get("TIDES_OFFLINE"))
+                               scrape_enabled=not os.environ.get("TIDES_OFFLINE"), linz_dir=linz_dir)
 
 
 def main():
@@ -262,7 +263,7 @@ def main():
                "airMaxC": om["daily"]["temperature_2m_max"][di_om],
                "waterTempC": round(sum(sst) / len(sst), 1) if sst else None,
                "tides": tides.get(d, []),
-               **({"tidesSource": tide_log["bySource"][str(d)]} if tide_log["bySource"].get(str(d)) in ("previous", "computed") else {}),
+               **({"tidesSource": tide_log["bySource"][str(d)]} if tide_log["bySource"].get(str(d)) in ("official", "tides4fishing", "previous", "computed") else {}),
                "slots": slots, "swell": swell}
         if d.weekday() >= 5:
             day["traffic"] = {"level": "busy",
@@ -281,13 +282,17 @@ def main():
              "issued": dt.datetime.fromisoformat(met["properties"]["meta"]["updated_at"].replace("Z", "+00:00")).astimezone(TZ).replace(microsecond=0).isoformat()},
             {"what": "Wind (blended), gusts, rain chance, sun, UV index", "name": "Open-Meteo forecast (best match)", "url": f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"},
             {"what": "Swell & sea temp", "name": "Open-Meteo Marine (Kawau Bay; off Te Ārai)", "url": "https://open-meteo.com/en/docs/marine-weather-api"},
-            {"what": "Tides", "name": "tides4fishing Mahurangi Harbour" + (
+            ({"what": "Tides", "name": "LINZ official tide tables (Auckland), adjusted for Mahurangi Harbour"
+              + (" (some days from the harbour's tide pattern instead)" if set(tide_log["bySource"].values()) - {"official"} else ""),
+              "url": "https://www.linz.govt.nz/products-services/tides-and-tidal-streams"}
+             if "official" in tide_log["bySource"].values() else
+             {"what": "Tides", "name": "tides4fishing Mahurangi Harbour" + (
                      " (some days estimated from the harbour's tide pattern)" if "computed" in tide_log["bySource"].values() else
                      " (site unreachable this run: using the saved table)" if "previous" in tide_log["bySource"].values() else ""),
-             "url": TIDE_URL},
+              "url": TIDE_URL}),
         ],
         "days": days,
-        "fetchLog": [tide_log],
+        "fetchLog": [tide_log.pop("linz"), tide_log],
     }
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

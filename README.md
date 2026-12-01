@@ -13,7 +13,7 @@ whether the dog is coming. Preferences are saved in the browser (and can be set 
 | `data/beaches.json` | standing beach guide: aspect, shelter, tide needs, drive time, dog rules with sources | rarely |
 | `data/forecast.json` | today + 3 days, hourly 6am–8pm: wind (met.no + Open-Meteo blend), gusts, rain mm + chance, swell, tide, sun | **every morning** |
 | `data/SCHEMA.md` | exact format of `forecast.json` | |
-| `scripts/update_forecast.py` | fetches met.no, Open-Meteo (+ marine) and tides4fishing, writes `forecast.json` | |
+| `scripts/update_forecast.py` | fetches met.no, Open-Meteo (+ marine), reads the committed LINZ tide tables (`data/linz/`; tides4fishing is only a cross-check/fallback), writes `forecast.json` | |
 | `scripts/validate.py` | checks `forecast.json` and `beaches.json`; non-zero exit on problems | |
 
 Daily update:

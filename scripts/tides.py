@@ -1,14 +1,19 @@
 """Mahurangi Harbour tides that can never block a refresh.
 
 Order per day:
-  1. tides4fishing monthly tables (current month page + POSTed other months)
-  2. data/tide_cache.json - every day ever scraped (real table values)  -> tidesSource "previous"
-  3. harmonic prediction fitted to the cached table (M2 S2 N2 K2 K1 O1 P1 M4 MS4) -> "computed"
+  0. LINZ official Auckland tables (data/linz/*.csv) with LINZ's Mahurangi secondary-port offsets -> "official"
+     (see linz_tides.py). Needs no network. Everything below is fallback + cross-check only.
+  1. tides4fishing monthly tables (current month page + POSTed other months)           -> "tides4fishing"
+  2. data/tide_cache.json - every day ever scraped (real table values)                 -> "previous"
+  3. harmonic prediction fitted to the cached table (M2 S2 N2 K2 K1 O1 P1 M4 MS4)      -> "computed"
   4. previous forecast.json for that day (keeps its own source)
   5. half-cycle carry-forward of the last known turns -> "computed"
+The scrape still runs every time: it keeps the cache (fallback + harmonic-fit input) fresh and is compared with the
+official turns (warning only, never a failure).
 Every candidate goes through clean_day(); a day is only accepted when it is valid for validate.py.
 """
 import datetime as dt, html, json, math, os, re, sys, time
+import linz_tides
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
                                        "September", "October", "November", "December"], 1)}
@@ -226,16 +231,33 @@ def months_for(dates):
     return sorted({(d.year, d.month) for d in dates})
 
 
-def get_tides(dates, url, fetch, cache_path, out_path, now, scrape_enabled=True):
-    """Never raises. Returns ({date: turns}, log) with every requested day valid where at all possible."""
-    log = {"source": "tides4fishing", "url": url, "at": now.replace(microsecond=0).isoformat(), "ok": False}
+def get_tides(dates, url, fetch, cache_path, out_path, now, scrape_enabled=True, linz_dir=None):
+    """Never raises. Returns ({date: turns}, log) with every requested day valid where at all possible.
+    `log` is the tides4fishing (cross-check) entry; `log["linz"]` is the official-source entry."""
+    log = {"source": "tides4fishing", "role": "cross-check", "url": url, "at": now.replace(microsecond=0).isoformat(), "ok": False}
+    official, llog = {}, {"source": "LINZ", "role": "primary", "at": log["at"], "ok": False}
+    try:
+        official, info = linz_tides.load(linz_dir) if linz_dir else ({}, {"years": [], "problems": []})
+        llog.update({"years": info["years"], "through": info.get("through")})
+        if info["problems"]: llog["error"] = "; ".join(info["problems"])[:300]
+        if official:
+            left = (max(official) - now.date()).days
+            llog["daysLeft"] = left
+            if left < linz_tides.WARN_DAYS_LEFT:
+                llog["warning"] = f"only {max(left, 0)} days of LINZ tide tables left: add the next year to data/linz/"
+    except Exception as e:  # noqa: BLE001
+        llog["error"] = f"{type(e).__name__}: {e}"[:300]
+    llog["ok"] = bool(official) and all(d in official for d in dates)
+    log["linz"] = llog
+    for k in ("error", "warning"):
+        if llog.get(k): print(f"warning: LINZ tides {k}:", llog[k], file=sys.stderr)
     scraped = {}
     if scrape_enabled:
         try:
             scraped = scrape(url, months_for(dates), fetch, log)
         except Exception as e:  # noqa: BLE001
             log["error"] = f"{type(e).__name__}: {e}"[:300]
-    if log.get("error"): print("warning: tides4fishing:", log["error"], file=sys.stderr)
+    if log.get("error"): print("warning: tides4fishing (cross-check/fallback):", log["error"], file=sys.stderr)
     cache = load_cache(cache_path)
     fresh = {d: c for d, v in scraped.items() if (c := clean_day(v))}
     cache.update(fresh)
@@ -249,6 +271,7 @@ def get_tides(dates, url, fetch, cache_path, out_path, now, scrape_enabled=True)
         c = clean_day(ts)
         if c and d not in tides: tides[d] = c; src[d] = s
     for d in dates:
+        if d in official: take(d, official[d], "official")
         if d in fresh: take(d, fresh[d], "tides4fishing")
         elif d in cache: take(d, cache[d], "previous")
     todo = [d for d in dates if d not in tides]
@@ -265,12 +288,22 @@ def get_tides(dates, url, fetch, cache_path, out_path, now, scrape_enabled=True)
         for d in todo:
             if d in prev:
                 ts, s = prev[d]
-                take(d, ts, "computed" if s == "computed" else "previous")
+                take(d, ts, s if s in ("official", "computed") else "previous")
     todo = [d for d in dates if d not in tides]
     if todo:
         base = {**{d: v for d, (ts, _) in previous_forecast(out_path).items() if (v := clean_day(ts))}, **cache, **tides}
         for d, ts in extrapolate(base, set(todo)).items(): take(d, ts, "computed")
-    missing = [d for d in dates if src.get(d) != "tides4fishing"]
+    try:   # cross-check: scraped (cache) turns vs official turns for the requested days; warn only
+        shared = {d: official[d] for d in dates if d in official and d in cache}
+        if shared:
+            stats, big = linz_tides.cross_check(shared, cache)
+            llog["crossCheck"] = stats
+            for d, typ, ot, wt, diff in big:
+                print(f"warning: tides4fishing differs from LINZ by {diff} min on {d} ({typ}: official {ot}, site {wt}); keeping official", file=sys.stderr)
+            if big: llog["crossCheck"]["over30min"] = len(big)
+    except Exception as e:  # noqa: BLE001
+        print("warning: tide cross-check:", e, file=sys.stderr)
+    missing = [d for d in dates if src.get(d) != "official"]
     if missing: log["fallback"] = {str(d): src.get(d, "none") for d in missing}
     log["bySource"] = {str(d): src.get(d, "none") for d in dates}
     return tides, log
