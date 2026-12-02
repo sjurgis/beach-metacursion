@@ -109,6 +109,11 @@ footer.foot.wrap { margin-top: 8px; padding-top: 18px; }   /* + its 18px padding
 .notice .ic { margin-top: 2px; color: var(--teal); }
 .notice.warn { background: #fff3d6; } .notice.warn .ic { color: #b07c00; }
 .notice.bad { background: #fde6e1; } .notice.bad .ic { color: var(--nope); }
+.notice.caution { background: #f6e4b8; border: 1px solid #e0b85a; color: #5c4308; padding: 12px 14px; font-size: 1rem; }
+.notice.caution .ic { color: #b07c00; width: 1.35em; height: 1.35em; flex: none; }
+.notice.caution small { display: block; margin-top: 3px; color: #7a5a14; font-size: .85em; font-weight: 500; }
+.hero .notice.caution { font-size: 1.08rem; padding: 14px 16px; border-radius: 16px; margin: 0 0 14px; }
+.runner .notice.caution, .nl .notice.caution, .day .notice.caution { margin: 8px 0 4px; }
 
 /* hero */
 .hero { position: relative; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); padding: 16px 16px 14px; overflow: hidden; }
@@ -208,6 +213,7 @@ footer.foot.wrap { margin-top: 8px; padding-top: 18px; }   /* + its 18px padding
 .rname b { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rname small { color: var(--muted); font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge.closed { background: var(--sea); color: #fff; font-size: .68rem; padding: 3px 8px; letter-spacing: .06em; flex: none; }
+.badge.caution { background: #c49214; color: #fff; font-size: .68rem; padding: 3px 8px; letter-spacing: .04em; text-transform: none; flex: none; }
 .row.off.is-closed { opacity: .78; }
 .rbody .notice { margin: 10px 0 0; }
 .bar { height: 8px; background: var(--sand-2); border-radius: 4px; overflow: hidden; }

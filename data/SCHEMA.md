@@ -148,6 +148,16 @@ Dog rules are matched in order by date (ranges may wrap the new year); the last 
 catch-all. `status` is `offlead` | `leash` | `limited` (time-restricted) | `banned`. A beach whose rule is not
 verified should have `"verified": false` and the page shows "unverified, check signs".
 
+Optional `notice`: `{ "text": "…", "since": "YYYY-MM-DD", "short": "…", "until": "YYYY-MM-DD" }`. A temporary
+on-the-ground warning (for example stinky seaweed) shown as a prominent amber banner on that beach's card
+and anywhere it appears as a pick. `since` is the report date, shown on the page. `until` is optional; with
+no `until` the notice stays until it is removed. `short` is an optional compact label for the list badge
+and the wall-screen summary. The notice is active on a day when `since <= date` and (`date <= until` or
+there is no `until`). While it is active, hangout and swim scores are multiplied by 0.9.
+
+Optional `closed` (bool), `closedUntil` (`YYYY-MM-DD`), `closedReason`, `closedSource`: when `closed` is
+true the beach is hidden from picks and shown with a warning until someone turns it off.
+
 ## `observations` (optional) — live station readings
 
 Written by `scripts/observations.py` each run; omitted when nothing fresh (≤ 90 min) is available. Never invented.

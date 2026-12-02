@@ -62,9 +62,18 @@ function evalDay(act) {
 }
 const winText = (p) => p.nowStart ? `Now-${t12(p.end)}` : range(p.start, p.end);
 
+function noticeActive(b, iso) {
+  const n = b && b.notice;
+  if (!n || !n.text) return null;
+  if (n.since && iso < n.since) return null;
+  if (n.until && iso > n.until) return null;
+  return n;
+}
 function note(p, act) {
   const es = p.inWin, w = A.windSummary(es), rel = A.windRel(p.b, w.dir), rs = A.rainSummary(es);
   const bits = [];
+  const n = noticeActive(p.b, day.date);
+  if (n) bits.push(n.short || n.text);
   if (act === "swim") bits.push("swim, deep enough");
   if (w.light) bits.push("almost still");
   else bits.push(`${A.dir16(w.dir)} ${w.lo === w.hi ? w.hi : w.lo + "-" + w.hi}kn`);

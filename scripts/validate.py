@@ -206,6 +206,18 @@ def check_beaches(b):
         if dog.get("rules") and "from" in dog["rules"][-1]: err(f"{w}.dog.rules: last rule must be the catch-all (no from/to)")
         if "closed" in x and not isinstance(x.get("closed"), bool): err(f"{w}.closed: bool")
         if x.get("closedUntil") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x["closedUntil"])): err(f"{w}.closedUntil: YYYY-MM-DD")
+        n = x.get("notice")
+        if n is not None:
+            if not isinstance(n, dict): err(f"{w}.notice: object")
+            else:
+                if not isinstance(n.get("text"), str) or not n["text"].strip(): err(f"{w}.notice.text: required string")
+                if "short" in n and not isinstance(n.get("short"), str): err(f"{w}.notice.short: string")
+                if not n.get("since") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(n.get("since"))):
+                    err(f"{w}.notice.since: required YYYY-MM-DD")
+                if n.get("until") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(n["until"])):
+                    err(f"{w}.notice.until: YYYY-MM-DD")
+                if n.get("since") and n.get("until") and str(n["until"]) < str(n["since"]):
+                    err(f"{w}.notice.until: must be on or after since")
         if "safeswim" in x and x.get("safeswim") is not None and not isinstance(x.get("safeswim"), str): err(f"{w}.safeswim: slug string")
     if not ids: err("beaches.json: no beaches")
 

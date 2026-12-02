@@ -3,7 +3,7 @@
 "use strict";
 
 const TZ = "Pacific/Auckland";
-const APP_VERSION = "2026-11-16r6";   // bump with data/version.txt when app.js/style.css/index.html change
+const APP_VERSION = "2026-12-02";   // bump with data/version.txt when app.js/style.css/index.html change
 const PREF_KEY = "snells-beach-prefs-v1";
 const DEFAULT_PREFS = { activities: ["hangout"], drive: 1, dog: false };
 const ACT = {
@@ -260,6 +260,8 @@ function evalSlot(b, day, slot, act, tides) {
     score = 100 * suit * tideQ * (0.55 * windQ + 0.45 * waterQ);
   }
   score *= rainQ * storm;
+  // Modest hangout/swim penalty while a beach notice (seaweed, etc.) is active.
+  if (activeNotice(b, day.date) && (act === "hangout" || act === "swim")) score *= 0.9;
 
   // DOC guidance for Goat Island: skip in E/NE wind over ~20 kn or E/NE swell over 1 m
   let docOff = null;
@@ -289,6 +291,26 @@ function wqNotice(b) {
   if (!wqAlert(b)) return "";
   const href = b.wq.url ? ` · <a href="${esc(b.wq.url)}" rel="noopener">Safeswim</a>` : "";
   return `<div class="notice bad">${icon("x")}<span><b>Water quality warning</b>: ${esc(b.wq.label || "Not suitable for swimming")}${href}</span></div>`;
+}
+
+/* Temporary on-the-ground warning from beaches.json (e.g. stinky seaweed). Active on
+   days from notice.since through notice.until (inclusive); no until = until removed. */
+function activeNotice(b, iso) {
+  const n = b && b.notice;
+  if (!n || !n.text) return null;
+  if (n.since && iso < n.since) return null;
+  if (n.until && iso > n.until) return null;
+  return n;
+}
+function beachNotice(b, iso) {
+  const n = activeNotice(b, iso);
+  if (!n) return "";
+  const when = n.since ? `<small>Reported ${esc(fmtDate(n.since, { day: "numeric", month: "short", year: "numeric" }))}</small>` : "";
+  return `<div class="notice caution">${icon("warn")}<span><b>${esc(n.text)}</b>${when}</span></div>`;
+}
+function noticeBadge(b, iso) {
+  const n = activeNotice(b, iso);
+  return n ? `<span class="badge caution">${esc(n.short || n.text)}</span>` : "";
 }
 
 function closedWhy(b) {
@@ -547,7 +569,7 @@ function nowLater(today, tomorrow, now, prefs) {
         <div class="rhead"><h4>${bname(c.R.b)}</h4>${pill(fake)}</div>
         <p class="when sm"><b>${sc < 30 ? "Not great anywhere" : `Good till ~${fmtTime(c.until)}`}</b></p>
         ${windPair(STATE.fc, d, c.R.b, now)}
-        <div class="chips">${rainChip([c.e])}${tide}</div>${wqNotice(c.R.b)}${liveBasis(STATE.fc, now, c.R.b.id)}${heatEdge(c.R, true, now)}</article>`;
+        <div class="chips">${rainChip([c.e])}${tide}</div>${beachNotice(c.R.b, d.date)}${wqNotice(c.R.b)}${liveBasis(STATE.fc, now, c.R.b.id)}${heatEdge(c.R, true, now)}</article>`;
     }
   }
   // best later today: windows starting at least an hour from now
@@ -558,10 +580,10 @@ function nowLater(today, tomorrow, now, prefs) {
       <div class="rhead"><h4>${bname(later.b)}</h4>${pill(later)}</div>
       <p class="when sm"><b>${esc(later.window)}</b></p>
       ${windPair(STATE.fc, d, later.b, now, { at: later.start })}
-      ${chips(later, later.act, prefs, { compact: true })}${heatEdge(later, true, now)}</article>`;
+      ${chips(later, later.act, prefs, { compact: true })}${beachNotice(later.b, d.date)}${heatEdge(later, true, now)}</article>`;
   } else {
     const t = tomorrow?.picks[0];
-    if (t && now.min <= ss) laterCard = `<article class="card nl r-${t.rating.key}"><span class="nl-tag">${icon("clock")}Tomorrow</span><div class="rhead"><h4>${bname(t.b)}</h4>${pill(t)}</div><p class="when sm"><b>${esc(t.window)}</b></p>${windPair(STATE.fc, t.day, t.b, now, { at: t.best.t })}${chips(t, t.act, prefs, { compact: true })}${heatEdge(fullOf(tomorrow, t), false, now)}</article>`;
+    if (t && now.min <= ss) laterCard = `<article class="card nl r-${t.rating.key}"><span class="nl-tag">${icon("clock")}Tomorrow</span><div class="rhead"><h4>${bname(t.b)}</h4>${pill(t)}</div><p class="when sm"><b>${esc(t.window)}</b></p>${windPair(STATE.fc, t.day, t.b, now, { at: t.best.t })}${chips(t, t.act, prefs, { compact: true })}${beachNotice(t.b, t.day.date)}${heatEdge(fullOf(tomorrow, t), false, now)}</article>`;
   }
   return `<div class="nlgrid">${nowCard}${laterCard}</div>`;
 }
@@ -935,6 +957,7 @@ function render() {
       <div class="hero-head"><div><span class="badge">${today.ctx.isToday ? "Today's pick" : esc(dLabel(today.day, today.ctx)) + "'s pick"}</span>${pill(top)}</div>${ring(top.score, top.rating.key)}</div>
       <h2>${bname(top.b)}</h2>
       <p class="when">${icon("clock")}<span>${top.done ? "" : "Best "}<b>${esc(top.window)}</b></span></p>
+      ${beachNotice(top.b, today.day.date)}
       ${windPair(fc, today.day, top.b, now, { at: top.done ? null : top.start })}
       ${chips(top, top.act, prefs)}
       ${wqNotice(top.b)}
@@ -949,6 +972,7 @@ function render() {
         <article class="card runner r-${r.rating.key}">
           <div class="rhead"><h4>${bname(r.b)}</h4>${pill(r)}</div>
           <p class="when sm">${icon("clock")}<b>${esc(r.window)}</b></p>
+          ${beachNotice(r.b, today.day.date)}
           ${windPair(fc, today.day, r.b, now, { at: r.done ? null : r.start })}
           ${chips(r, r.act, prefs, { compact: true })}
           ${wqNotice(r.b)}
@@ -976,6 +1000,7 @@ function render() {
         <div class="dhead"><div><h4>${esc(dLabel(day, ctx))}</h4><span class="muted">${esc(fmtDate(day.date, { day: "numeric", month: "short" }))}</span></div>${wk}<span class="wx">${mid ? skyIcon(mid.sky) : ""}${day.airMaxC != null ? Math.round(day.airMaxC) + "°" : ""}</span></div>
         <div class="dpick"><span class="dname">${bname(top.b)}</span>${pill(top)}</div>
         <p class="when sm">${icon("clock")}<b>${esc(top.window)}</b></p>
+        ${beachNotice(top.b, day.date)}
         ${windPair(fc, day, top.b, now, { at: top.best.t })}
         ${chips(top, top.act, prefs, { compact: true })}
         ${wqNotice(top.b)}
@@ -991,12 +1016,13 @@ function render() {
     const closedNote = r.b.closed ? `<div class="notice warn">${icon("dot")}<span>${esc(r.b.closedReason || closedWhy(r.b))}${r.b.closedSource ? ` · <a href="${esc(r.b.closedSource)}" rel="noopener">source</a>` : ""}</span></div>` : "";
     return `<details class="row ${r.eligible ? "r-" + r.rating.key : "off"}${r.b.closed ? " is-closed" : ""}" data-beach="${esc(r.b.id || r.b.name)}" data-rank="${i + 1}" data-top="${r.eligible && r === elig[0] ? "yes" : "no"}" data-eligible="${r.eligible ? "yes" : "no"}">
       <summary>
-        <span class="rname"><span class="rname-line"><b>${bname(r.b)}</b>${closedBadge}</span><small>${esc(r.b.area)} · ${r.b.driveMin} min</small></span>
+        <span class="rname"><span class="rname-line"><b>${bname(r.b)}</b>${closedBadge}${noticeBadge(r.b, today.day.date)}</span><small>${esc(r.b.area)} · ${r.b.driveMin} min</small></span>
         ${r.eligible ? `<span class="bar"><i style="width:${r.score}%"></i></span><span class="rs">${r.score}</span>${pill(r)}` : `<span class="why">${esc(r.filters.join(" · "))}</span>`}
         ${r.eligible ? heatEdge(fullOf(today, r), today.ctx.isToday, now) : ""}
       </summary>
       <div class="rbody">
         ${closedNote}
+        ${beachNotice(r.b, today.day.date)}
         ${wqNotice(r.b)}
         <p class="when sm">${icon("clock")}<b>${esc(r.window)}</b></p>
         ${windPair(fc, today.day, r.b, now, { at: r.done ? null : r.start })}
