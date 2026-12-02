@@ -1,22 +1,12 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-03T04:27:25+13:00",
+ "updated": "2026-12-03T06:24:35+13:00",
  "timezone": "Pacific/Auckland",
  "sources": {
   "station": "Weather Underground home stations (Algies Bay, Snells Beach, Sandspit, Mahurangi East)",
   "model": "Open-Meteo forecast, past-hour precipitation (estimate)"
  },
  "hours": [
-  {
-   "start": "2026-12-01T05:00:00+13:00",
-   "mm": 0.1,
-   "src": "model"
-  },
-  {
-   "start": "2026-12-01T06:00:00+13:00",
-   "mm": 0.0,
-   "src": "model"
-  },
   {
    "start": "2026-12-01T07:00:00+13:00",
    "mm": 0.7,
@@ -327,6 +317,20 @@
   },
   {
    "start": "2026-12-03T04:00:00+13:00",
+   "mm": 0.0,
+   "src": "station",
+   "n": 6,
+   "how": "total"
+  },
+  {
+   "start": "2026-12-03T05:00:00+13:00",
+   "mm": 0.0,
+   "src": "station",
+   "n": 6,
+   "how": "total"
+  },
+  {
+   "start": "2026-12-03T06:00:00+13:00",
    "mm": 0.0,
    "src": "station",
    "n": 6,
@@ -1674,6 +1678,41 @@
     },
     "IWARKW107": {
      "t": "2026-12-03T04:27:29+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    }
+   }
+  },
+  {
+   "at": "2026-12-03T06:24:35+13:00",
+   "stations": {
+    "IWARKW15": {
+     "t": "2026-12-03T06:24:37+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "ISNELL2": {
+     "t": "2026-12-03T06:24:16+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "ISNELL1": {
+     "t": "2026-12-03T06:24:34+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW128": {
+     "t": "2026-12-03T06:24:27+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW125": {
+     "t": "2026-12-03T06:24:30+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW107": {
+     "t": "2026-12-03T06:24:30+13:00",
      "totalMm": 0.0,
      "rateMmH": 0.0
     }
