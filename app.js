@@ -3,7 +3,7 @@
 "use strict";
 
 const TZ = "Pacific/Auckland";
-const APP_VERSION = "2026-12-02";   // bump with data/version.txt when app.js/style.css/index.html change
+const APP_VERSION = "2026-12-03";   // bump with data/version.txt when app.js/style.css/index.html change
 const PREF_KEY = "snells-beach-prefs-v1";
 const DEFAULT_PREFS = { activities: ["hangout"], drive: 1, dog: false };
 const ACT = {
@@ -64,12 +64,142 @@ function fmtDate(iso, opts) {
   return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-NZ", { timeZone: "UTC", ...opts });
 }
 let NOW_OVERRIDE = null;   // testing only: ?at=21:00 pretends it's that time today (NZ)
-function nzNow() {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+let DEBUG_AGE = null;      // testing only: ?debugAge=4h|13h|missing (display, not saved)
+/* The hourly refresh runs at :19 from 6am–10pm NZT, plus 1:19am and 4:19am, so the
+   longest normal gap is about 3 hours overnight. The page flags anything older. */
+const STALE_SOFT_MS = 3.5 * 3600e3;   // amber: may be out of date
+const STALE_HARD_MS = 12 * 3600e3;    // red: picks may be wrong
+const LIVE_MAX_MIN = 90;              // live readings older than this are not "live"
+function nzParts(d = new Date()) {
+  return Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
     timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-  }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  }).formatToParts(d).map((x) => [x.type, x.value]));
+}
+function nzNow() {
+  const p = nzParts();
   const real = { date: `${p.year}-${p.month}-${p.day}`, min: (+p.hour % 24) * 60 + +p.minute };
   return NOW_OVERRIDE != null ? { ...real, min: NOW_OVERRIDE } : real;
+}
+function effectiveNowMs() {
+  if (NOW_OVERRIDE == null) return Date.now();
+  const p = nzParts();
+  return Date.now() + (NOW_OVERRIDE - ((+p.hour % 24) * 60 + +p.minute)) * 60e3;
+}
+function parseStamp(iso) {
+  if (!iso || typeof iso !== "string") return null;
+  const t = Date.parse(iso);
+  return Number.isFinite(t) ? t : null;
+}
+function parseDebugAge(raw) {
+  if (raw == null || raw === "") return null;
+  const s = String(raw).trim().toLowerCase();
+  if (s === "missing" || s === "bad" || s === "none") return "missing";
+  let m = /^(\d+(?:\.\d+)?)\s*h(?:ours?)?$/.exec(s) || /^(\d+(?:\.\d+)?)$/.exec(s);
+  if (m) return { ms: parseFloat(m[1]) * 3600e3 };
+  m = /^(\d+(?:\.\d+)?)\s*m(?:in(?:utes?)?)?$/.exec(s);
+  if (m) return { ms: parseFloat(m[1]) * 60e3 };
+  const t = Date.parse(raw);
+  return Number.isFinite(t) ? { at: t } : "missing";
+}
+function forecastStamp(fc, nowMs = effectiveNowMs()) {
+  if (DEBUG_AGE === "missing") return null;
+  if (DEBUG_AGE && typeof DEBUG_AGE === "object") {
+    if (DEBUG_AGE.at != null) return DEBUG_AGE.at;
+    if (DEBUG_AGE.ms != null) return nowMs - DEBUG_AGE.ms;
+  }
+  return parseStamp(fc?.updated);
+}
+function nzDateStr(ms) {
+  const p = nzParts(new Date(ms));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function fmtClock(ms) {
+  return new Intl.DateTimeFormat("en-NZ", { timeZone: TZ, hour: "numeric", minute: "2-digit" })
+    .format(new Date(ms)).replace(/\s?([ap]m)/i, "$1").replace(" ", "");
+}
+/* Relative age in NZ time, rounded sensibly: "3 hours ago", "yesterday 9:19pm". */
+function fmtAge(ms, nowMs = effectiveNowMs()) {
+  if (!Number.isFinite(ms)) return null;
+  const age = nowMs - ms;
+  if (age < 45e3) return "just now";
+  if (age < 90 * 60e3) {
+    const m = Math.max(1, Math.round(age / 60e3));
+    return m === 1 ? "1 minute ago" : `${m} minutes ago`;
+  }
+  const hours = age / 3600e3;
+  if (hours < 18 && nzDateStr(ms) === nzDateStr(nowMs)) {
+    if (hours < 6) {
+      const half = Math.round(hours * 2) / 2;
+      if (half % 1 === 0.5) return `${Math.floor(half)}½ hours ago`;
+      return half === 1 ? "1 hour ago" : `${half} hours ago`;
+    }
+    const h = Math.round(hours);
+    return h === 1 ? "1 hour ago" : `${h} hours ago`;
+  }
+  const clock = fmtClock(ms);
+  const today = nzDateStr(nowMs);
+  const [y, mo, d] = today.split("-").map(Number);
+  const yest = new Date(Date.UTC(y, mo - 1, d - 1)).toISOString().slice(0, 10);
+  if (nzDateStr(ms) === yest) return `yesterday ${clock}`;
+  if (age < 6 * 86400e3) {
+    const weekday = new Intl.DateTimeFormat("en-NZ", { timeZone: TZ, weekday: "long" }).format(new Date(ms));
+    return `${weekday} ${clock}`;
+  }
+  return new Intl.DateTimeFormat("en-NZ", { timeZone: TZ, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
+    .format(new Date(ms)).replace(/\s?([ap]m)/i, "$1").replace(",", "");
+}
+function latestObsMs(fc) {
+  let best = -Infinity;
+  for (const s of fc?.observations?.stations || []) {
+    const t = parseStamp(s.time);
+    if (t != null && t > best) best = t;
+  }
+  return Number.isFinite(best) && best > 0 ? best : null;
+}
+function freshnessCopy(fc, { daysGone = false } = {}) {
+  const nowMs = effectiveNowMs();
+  const stamp = forecastStamp(fc, nowMs);
+  const offline = !!(OFFLINE["data/forecast.json"] || (typeof navigator !== "undefined" && navigator.onLine === false));
+  const age = stamp != null ? nowMs - stamp : null;
+  const when = stamp != null ? fmtAge(stamp, nowMs) : null;
+  const missing = stamp == null;
+  const hard = daysGone || missing || (age != null && age > STALE_HARD_MS);
+  const soft = age != null && age > STALE_SOFT_MS;
+  if (!hard && !soft && !offline) return null;
+  const off = offline ? "You're offline. " : "";
+  if (missing) return {
+    text: offline
+      ? "You're offline, and this forecast has no update time, so it may be out of date."
+      : "Can't tell when this forecast was updated, so it may be out of date.",
+    level: "alert", role: "alert",
+  };
+  if (hard) return {
+    text: off + ((daysGone && !soft) ? "This forecast has no days left. Picks may be wrong." : `Forecast last updated ${when}. Picks may be wrong.`),
+    level: "alert", role: "alert",
+  };
+  if (soft) return { text: off + `Forecast last updated ${when}, may be out of date.`, level: "warn", role: "status" };
+  return { text: `You're offline · data from ${when}`, level: "offline", role: "status" };
+}
+function showFreshness(fc, { daysGone = false } = {}) {
+  let el = $("#freshness");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "freshness";
+    el.className = "freshness";
+    $(".top")?.insertAdjacentElement("afterend", el) || $("#app")?.prepend(el);
+  }
+  const info = fc ? freshnessCopy(fc, { daysGone }) : null;
+  if (!info) {
+    el.hidden = true;
+    el.className = "freshness";
+    el.removeAttribute("role");
+    el.innerHTML = "";
+    return;
+  }
+  el.hidden = false;
+  el.className = `freshness is-on ${info.level}`;
+  el.setAttribute("role", info.role);
+  el.innerHTML = `${icon("clock")}<span>${esc(info.text)}</span>`;
 }
 const isWeekend = (iso) => { const w = new Date(dayNum(iso) * 86400000).getUTCDay(); return w === 0 || w === 6; };
 
@@ -668,7 +798,14 @@ function freshHome(fc, now) {
   const o = fc.observations;
   if (!o?.stations?.length) return { mode: "none" };
   if (o.kind !== "home") return { mode: "airport", label: o.stations[0].name };
-  const fresh = o.stations.map((s) => ({ s, t: obsMinutes(s.time, now.date) })).filter((x) => x.t != null && now.min - x.t <= 90 && now.min - x.t >= -15);
+  const nowMs = effectiveNowMs();
+  const fresh = o.stations.map((s) => {
+    const tMs = parseStamp(s.time);
+    const age = tMs == null ? null : (nowMs - tMs) / 60e3;
+    let t = obsMinutes(s.time, now.date);
+    if (t == null && tMs != null) { const p = nzParts(new Date(tMs)); t = (+p.hour % 24) * 60 + +p.minute; }
+    return { s, t, age };
+  }).filter((x) => x.age != null && x.age <= LIVE_MAX_MIN && x.age >= -15);
   return fresh.length ? { mode: "live", fresh } : { mode: "stale" };
 }
 function combine(list, why) {
@@ -882,8 +1019,8 @@ function render() {
   let days = fc.days.filter((d) => d.date >= now.date);
   const stale = !days.length;
   if (stale) days = fc.days.slice(-1);
-  const updated = new Date(fc.updated);
-  const ageH = (Date.now() - updated.getTime()) / 3.6e6;
+  const updatedMs = forecastStamp(fc);
+  const updated = updatedMs != null ? new Date(updatedMs) : null;
 
   const results = days.slice(0, 4).map((day) => {
     const ctx = { isToday: day.date === now.date, nowMin: now.min, weekend: isWeekend(day.date), maxDrive: stop.maxMin, dog: prefs.dog };
@@ -908,7 +1045,7 @@ function render() {
   const today = results[0];
   const dLabel = (d, ctx) => ctx.isToday ? "Today" : (dayNum(d.date) - dayNum(now.date) === 1 ? "Tomorrow" : fmtDate(d.date, { weekday: "long" }));
   $("#title").textContent = today.ctx.isToday ? `Where to ${acts.length === 1 ? ACT[act].verb : "go"} today` : `Where to ${acts.length === 1 ? ACT[act].verb : "go"} · ${fmtDate(today.day.date, { weekday: "long" })}`;
-  const updHM = new Intl.DateTimeFormat("en-NZ", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).format(updated).replace(" ", "");
+  const updHM = updated ? fmtClock(+updated) : "unknown";
   const HL = today.ctx.isToday ? headerLive(fc, now, today.day) : { air: null, windHtml: "", rainHtml: "", when: "", where: "", live: false };
   const airNum = HL.air != null ? HL.air : (today.day.airMaxC != null ? Math.round(today.day.airMaxC) : null);
   const airKind = HL.air != null ? "" : (today.day.airMaxC != null ? " high" : "");
@@ -917,8 +1054,15 @@ function render() {
     HL.rainHtml,
     today.day.waterTempC != null ? `${icon("wave")}<b>${Math.round(today.day.waterTempC)}°</b><small> water</small>` : "",
   ].filter(Boolean).join('<span class="sep">·</span>');
+  const lastObs = latestObsMs(fc);
+  const lastObsAge = lastObs != null ? (effectiveNowMs() - lastObs) / 60e3 : null;
+  const readingFoot = (HL.live && HL.when)
+    ? `Live ${HL.where} ${HL.when}`
+    : (lastObs != null && lastObsAge > LIVE_MAX_MIN)
+      ? (nzDateStr(lastObs) === nzDateStr(effectiveNowMs()) ? `Last reading at ${fmtClock(lastObs)}` : `Last reading ${fmtAge(lastObs)}`)
+      : `Updated ${updHM}`;
   const foot = [
-    HL.live && HL.when ? `Live ${HL.where} ${HL.when}` : `Updated ${updHM}`,
+    readingFoot,
     fmtDate(today.day.date, { weekday: "short", day: "numeric", month: "short" }),
     `${fmtTime(hm(today.day.sunrise))}–${fmtTime(hm(today.day.sunset))}`,
   ].filter(Boolean).join(" · ");
@@ -929,15 +1073,9 @@ function render() {
     ${rainHistoryLine(STATE.rain)}
     <div class="head-foot"><span class="updlbl">${icon("clock")}${esc(foot)}</span></div>`;
 
+  showFreshness(fc, { daysGone: stale });
+
   let html = "";
-  if (OFFLINE["data/forecast.json"]) {
-    const sameDay = updated.toLocaleDateString("en-CA", { timeZone: TZ }) === now.date;
-    const when = updated.toLocaleString("en-NZ", { timeZone: TZ, ...(sameDay ? {} : { weekday: "short" }), hour: "numeric", minute: "2-digit" }).replace(/\s?([ap]m)/i, "$1").replace(",", "");
-    html += `<div class="notice offline">${icon("clock")}<span>Offline · data from ${esc(when)}</span></div>`;
-  }
-  if (stale || ageH > 30) {
-    html += `<div class="notice warn">${icon("clock")}<span>This forecast is from <b>${esc(updated.toLocaleString("en-NZ", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}</b>. The morning update hasn't run yet, so treat it as a rough guide.</span></div>`;
-  }
 
   const heur = acts.filter((a) => ACT[a].heuristic);
   if (heur.length) html += `<div class="notice">${icon("dot")}<span>${esc(heur.map((a) => ACT[a].label).join(", "))}: rough heuristic scores, not proper forecasts for ${heur.length > 1 ? "these" : "this"}.</span></div>`;
@@ -1041,7 +1179,7 @@ function render() {
 
   const src = (fc.sources || []).map((s) => `<li><b>${esc(s.what)}</b>: ${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</li>`).join("");
   $("#foot").innerHTML = `
-    <p class="upd">${icon("clock")}Updated ${esc(updated.toLocaleString("en-NZ", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} NZT</p>
+    <p class="upd">${icon("clock")}Updated ${esc(updated ? updated.toLocaleString("en-NZ", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "unknown")} NZT</p>
     <ul class="srcs">${src}
       <li><b>Drive times</b>: ${esc(beaches.drive?.source || "")}, from ${esc(beaches.origin?.name || "Snells Beach")}</li>
       <li><b>Dog rules</b>: Auckland Council park pages and DOC, checked ${esc(beaches.beaches[0]?.dog?.checked || "")}. Tap a beach for its rule and link.</li>
@@ -1218,6 +1356,7 @@ async function main() {
   const sharedKeys = ["activity", "drive", "dog"].filter((k) => q.has(k));
   if (sharedKeys.length) savePrefs(prefs);
   if (/^\d{1,2}:\d{2}$/.test(q.get("at") || "")) NOW_OVERRIDE = hm(q.get("at"));
+  if (q.has("debugAge")) DEBUG_AGE = parseDebugAge(q.get("debugAge"));
   STATE = { prefs };
   wirePrefs();
   registerSW();
@@ -1234,10 +1373,18 @@ async function main() {
     blendObservations(fc, nzNow(), beaches);
     Object.assign(STATE, { beaches, fc, rain });
     render();
-    setInterval(refresh, 5 * 60 * 1000);   // pick up new hourly data and keep "now" fresh
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
-    window.addEventListener("focus", refresh);
-    window.addEventListener("online", () => { lastCheck = 0; refresh(); });
+    setInterval(() => { if (STATE.fc && document.visibilityState === "visible") render(); }, 60 * 1000);  // ages, stale banner, "now"
+    setInterval(refresh, 5 * 60 * 1000);   // pick up new hourly data
+    const onWake = () => {
+      if (document.visibilityState && document.visibilityState !== "visible") return;
+      if (STATE.fc) render();             // flip the banner immediately if the tab sat open
+      lastCheck = 0;
+      refresh();                          // then refetch, including after overnight
+    };
+    document.addEventListener("visibilitychange", onWake);
+    window.addEventListener("focus", onWake);
+    window.addEventListener("online", onWake);
+    window.addEventListener("offline", () => { if (STATE.fc) render(); });
   } catch (err) {
     console.error(err);
     showError(err);

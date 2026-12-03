@@ -130,7 +130,7 @@ swell_wave_direction, wave_height, wave_period, wave_direction, sea_surface_temp
 ## Rules of thumb
 
 - Never invent numbers. If a source is down, use another real one (MetService marine, Open-Meteo forecast) and name it in `sources`.
-- Keep `updated` honest; the page warns if it is more than 30 hours old.
+- Keep `updated` honest. The page compares it to the device clock: after 3.5 hours it shows an amber “may be out of date” banner; after 12 hours a stronger “picks may be wrong” banner. A missing or unparseable `updated` also shows the warning. Live station readings older than 90 minutes are no longer shown as live.
 - After writing: `python3 scripts/validate.py` must print `OK`. Exit code 1 means fix and re-run.
 
 # `data/beaches.json` — the standing guide (rarely edited)
