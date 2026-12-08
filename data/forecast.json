@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-09T07:27:20+13:00",
+ "updated": "2026-12-09T08:23:40+13:00",
  "timezone": "Pacific/Auckland",
  "location": {
   "name": "Snells Beach",
@@ -12,7 +12,7 @@
    "what": "Wind & weather (blended)",
    "name": "met.no Locationforecast (Snells Beach)",
    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-36.42&lon=174.73",
-   "issued": "2026-12-09T06:19:57+13:00"
+   "issued": "2026-12-09T08:21:08+13:00"
   },
   {
    "what": "Wind (blended), gusts, rain chance, sun, UV index",
@@ -45,7 +45,7 @@
    "date": "2026-12-09",
    "sunrise": "05:56",
    "sunset": "20:30",
-   "airMaxC": 21.6,
+   "airMaxC": 21.7,
    "waterTempC": 20.5,
    "tides": [
     {
@@ -73,346 +73,342 @@
    "slots": [
     {
      "time": "06:00",
-     "windDirDeg": 235,
-     "windKn": 5.1,
-     "gustKn": 6.2,
+     "windDirDeg": 238,
+     "windKn": 4.9,
+     "gustKn": 9.5,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 0.0,
-     "airC": 11.6,
-     "cloudPct": 0,
+     "airC": 12.5,
+     "cloudPct": 6,
      "sky": "sun",
-     "src": "metno+openmeteo",
+     "src": "openmeteo",
      "models": {
-      "metno": [
-       230,
-       7.0
-      ],
       "openmeteo": [
-       247,
-       3.2
+       238,
+       4.9
       ]
      }
     },
     {
      "time": "07:00",
-     "windDirDeg": 235,
-     "windKn": 5.2,
-     "gustKn": 8.2,
+     "windDirDeg": 221,
+     "windKn": 5.4,
+     "gustKn": 8.7,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 0.2,
-     "airC": 12.6,
-     "cloudPct": 0,
-     "sky": "sun",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       229,
-       5.8
-      ],
-      "openmeteo": [
-       243,
-       4.6
-      ]
-     }
-    },
-    {
-     "time": "08:00",
-     "windDirDeg": 225,
-     "windKn": 3.8,
-     "gustKn": 8.0,
-     "rainMm": 0.0,
-     "rainProbPct": 0,
-     "uvIndex": 1.3,
-     "airC": 14.5,
-     "cloudPct": 0,
-     "sky": "sun",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       219,
-       5.4
-      ],
-      "openmeteo": [
-       239,
-       2.1
-      ]
-     }
-    },
-    {
-     "time": "09:00",
-     "windDirDeg": 197,
-     "windKn": 3.8,
-     "gustKn": 9.5,
-     "rainMm": 0.0,
-     "rainProbPct": 0,
-     "uvIndex": 3.0,
-     "airC": 16.0,
-     "cloudPct": 5,
-     "sky": "sun",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       199,
-       4.5
-      ],
-      "openmeteo": [
-       194,
-       3.1
-      ]
-     }
-    },
-    {
-     "time": "10:00",
-     "windDirDeg": 168,
-     "windKn": 3.8,
-     "gustKn": 10.3,
-     "rainMm": 0.0,
-     "rainProbPct": 0,
-     "uvIndex": 3.6,
-     "airC": 17.6,
+     "airC": 13.7,
      "cloudPct": 3,
      "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       164,
-       4.6
+       208,
+       6.0
       ],
       "openmeteo": [
-       174,
-       3.0
+       237,
+       4.8
+      ]
+     }
+    },
+    {
+     "time": "08:00",
+     "windDirDeg": 205,
+     "windKn": 4.6,
+     "gustKn": 8.6,
+     "rainMm": 0.0,
+     "rainProbPct": 0,
+     "uvIndex": 1.3,
+     "airC": 15.4,
+     "cloudPct": 6,
+     "sky": "sun",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       200,
+       5.7
+      ],
+      "openmeteo": [
+       212,
+       3.5
+      ]
+     }
+    },
+    {
+     "time": "09:00",
+     "windDirDeg": 195,
+     "windKn": 5.0,
+     "gustKn": 11.7,
+     "rainMm": 0.0,
+     "rainProbPct": 0,
+     "uvIndex": 3.0,
+     "airC": 17.0,
+     "cloudPct": 62,
+     "sky": "partly",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       198,
+       5.4
+      ],
+      "openmeteo": [
+       191,
+       4.6
+      ]
+     }
+    },
+    {
+     "time": "10:00",
+     "windDirDeg": 185,
+     "windKn": 4.5,
+     "gustKn": 11.9,
+     "rainMm": 0.0,
+     "rainProbPct": 0,
+     "uvIndex": 3.6,
+     "airC": 18.6,
+     "cloudPct": 92,
+     "sky": "cloud",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       180,
+       5.6
+      ],
+      "openmeteo": [
+       193,
+       3.4
       ]
      }
     },
     {
      "time": "11:00",
-     "windDirDeg": 119,
-     "windKn": 3.8,
-     "gustKn": 10.5,
+     "windDirDeg": 136,
+     "windKn": 4.0,
+     "gustKn": 10.9,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 4.8,
-     "airC": 19.0,
-     "cloudPct": 13,
-     "sky": "sun",
+     "airC": 19.6,
+     "cloudPct": 59,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       116,
-       5.5
+       128,
+       6.5
       ],
       "openmeteo": [
-       126,
-       2.2
+       172,
+       1.5
       ]
      }
     },
     {
      "time": "12:00",
-     "windDirDeg": 80,
-     "windKn": 4.7,
-     "gustKn": 10.1,
-     "rainMm": 0.0,
+     "windDirDeg": 58,
+     "windKn": 4.3,
+     "gustKn": 8.4,
+     "rainMm": 0.1,
      "rainProbPct": 0,
      "uvIndex": 8.2,
-     "airC": 20.1,
-     "cloudPct": 20,
-     "sky": "sun",
+     "airC": 20.4,
+     "cloudPct": 57,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       81,
-       7.0
+       58,
+       7.8
       ],
       "openmeteo": [
-       78,
-       2.4
+       54,
+       0.8
       ]
      }
     },
     {
      "time": "13:00",
-     "windDirDeg": 61,
-     "windKn": 6.5,
-     "gustKn": 12.6,
-     "rainMm": 0.0,
+     "windDirDeg": 32,
+     "windKn": 6.4,
+     "gustKn": 11.5,
+     "rainMm": 0.1,
      "rainProbPct": 0,
      "uvIndex": 9.0,
-     "airC": 20.9,
-     "cloudPct": 25,
-     "sky": "sun",
+     "airC": 20.7,
+     "cloudPct": 41,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       62,
-       9.0
+       33,
+       9.1
       ],
       "openmeteo": [
-       60,
-       4.1
+       27,
+       3.7
       ]
      }
     },
     {
      "time": "14:00",
-     "windDirDeg": 53,
-     "windKn": 8.8,
-     "gustKn": 17.9,
-     "rainMm": 0.0,
+     "windDirDeg": 30,
+     "windKn": 8.0,
+     "gustKn": 15.4,
+     "rainMm": 0.2,
      "rainProbPct": 0,
      "uvIndex": 9.2,
-     "airC": 21.1,
-     "cloudPct": 45,
-     "sky": "partly",
+     "airC": 20.7,
+     "cloudPct": 47,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       51,
-       10.2
+       29,
+       10.0
       ],
       "openmeteo": [
-       56,
-       7.3
+       32,
+       5.9
       ]
      }
     },
     {
      "time": "15:00",
-     "windDirDeg": 46,
-     "windKn": 9.3,
-     "gustKn": 19.2,
-     "rainMm": 0.0,
+     "windDirDeg": 29,
+     "windKn": 8.0,
+     "gustKn": 15.4,
+     "rainMm": 0.2,
      "rainProbPct": 0,
      "uvIndex": 8.6,
-     "airC": 20.9,
-     "cloudPct": 39,
-     "sky": "partly",
+     "airC": 21.0,
+     "cloudPct": 36,
+     "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       44,
+       27,
        10.7
       ],
       "openmeteo": [
-       49,
-       7.9
+       34,
+       5.3
       ]
      }
     },
     {
      "time": "16:00",
-     "windDirDeg": 41,
-     "windKn": 9.3,
-     "gustKn": 18.7,
-     "rainMm": 0.0,
+     "windDirDeg": 25,
+     "windKn": 8.6,
+     "gustKn": 14.8,
+     "rainMm": 0.1,
      "rainProbPct": 0,
      "uvIndex": 7.2,
-     "airC": 20.8,
-     "cloudPct": 31,
+     "airC": 21.1,
+     "cloudPct": 22,
      "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       39,
-       10.7
+       21,
+       11.3
       ],
       "openmeteo": [
-       45,
-       7.9
+       34,
+       5.9
       ]
      }
     },
     {
      "time": "17:00",
-     "windDirDeg": 36,
-     "windKn": 9.9,
-     "gustKn": 19.2,
-     "rainMm": 0.0,
+     "windDirDeg": 17,
+     "windKn": 10.4,
+     "gustKn": 17.9,
+     "rainMm": 0.1,
      "rainProbPct": 0,
      "uvIndex": 3.5,
-     "airC": 20.6,
-     "cloudPct": 48,
+     "airC": 20.9,
+     "cloudPct": 47,
      "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       31,
-       10.8
+       12,
+       12.6
       ],
       "openmeteo": [
-       43,
-       8.9
+       25,
+       8.1
       ]
      }
     },
     {
      "time": "18:00",
-     "windDirDeg": 24,
-     "windKn": 10.6,
-     "gustKn": 19.8,
+     "windDirDeg": 7,
+     "windKn": 11.8,
+     "gustKn": 19.6,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 2.4,
-     "airC": 19.8,
-     "cloudPct": 23,
-     "sky": "sun",
+     "airC": 19.9,
+     "cloudPct": 61,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       22,
-       11.4
+       3,
+       13.9
       ],
       "openmeteo": [
-       26,
-       9.8
+       13,
+       9.7
       ]
      }
     },
     {
      "time": "19:00",
-     "windDirDeg": 12,
-     "windKn": 10.4,
-     "gustKn": 20.0,
+     "windDirDeg": 357,
+     "windKn": 12.4,
+     "gustKn": 20.6,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 2.0,
-     "airC": 18.7,
-     "cloudPct": 11,
-     "sky": "sun",
+     "airC": 19.2,
+     "cloudPct": 80,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       12,
-       11.5
+       356,
+       14.7
       ],
       "openmeteo": [
-       12,
-       9.3
+       359,
+       10.1
       ]
      }
     },
     {
      "time": "20:00",
-     "windDirDeg": 5,
-     "windKn": 9.5,
-     "gustKn": 18.3,
+     "windDirDeg": 351,
+     "windKn": 12.1,
+     "gustKn": 19.8,
      "rainMm": 0.0,
      "rainProbPct": 0,
      "uvIndex": 0.7,
-     "airC": 17.4,
-     "cloudPct": 17,
-     "sky": "sun",
+     "airC": 18.0,
+     "cloudPct": 99,
+     "sky": "cloud",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       7,
-       10.8
+       354,
+       14.5
       ],
       "openmeteo": [
-       4,
-       8.1
+       347,
+       9.7
       ]
      }
     }
@@ -494,7 +490,7 @@
    "date": "2026-12-10",
    "sunrise": "05:56",
    "sunset": "20:31",
-   "airMaxC": 25.6,
+   "airMaxC": 24.5,
    "waterTempC": 20.5,
    "tides": [
     {
@@ -522,346 +518,346 @@
    "slots": [
     {
      "time": "06:00",
-     "windDirDeg": 321,
-     "windKn": 11.2,
-     "gustKn": 19.6,
-     "rainMm": 0.2,
+     "windDirDeg": 327,
+     "windKn": 11.5,
+     "gustKn": 17.1,
+     "rainMm": 0.0,
      "rainProbPct": 11,
      "uvIndex": 0.0,
-     "airC": 18.1,
-     "cloudPct": 98,
-     "sky": "rain",
+     "airC": 17.8,
+     "cloudPct": 34,
+     "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       321,
-       13.8
+       326,
+       13.7
       ],
       "openmeteo": [
-       321,
-       8.6
+       329,
+       9.3
       ]
      }
     },
     {
      "time": "07:00",
-     "windDirDeg": 307,
-     "windKn": 12.1,
-     "gustKn": 21.4,
+     "windDirDeg": 314,
+     "windKn": 11.9,
+     "gustKn": 18.9,
      "rainMm": 0.1,
      "rainProbPct": 16,
      "uvIndex": 0.2,
-     "airC": 18.4,
-     "cloudPct": 10,
+     "airC": 18.6,
+     "cloudPct": 32,
      "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       308,
-       13.8
+       316,
+       13.4
       ],
       "openmeteo": [
-       305,
-       10.3
+       312,
+       10.4
       ]
      }
     },
     {
      "time": "08:00",
-     "windDirDeg": 299,
-     "windKn": 13.8,
-     "gustKn": 24.7,
-     "rainMm": 0.0,
+     "windDirDeg": 308,
+     "windKn": 12.5,
+     "gustKn": 20.6,
+     "rainMm": 0.2,
      "rainProbPct": 15,
      "uvIndex": 1.4,
-     "airC": 19.5,
-     "cloudPct": 6,
-     "sky": "sun",
+     "airC": 20.3,
+     "cloudPct": 40,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       300,
-       14.2
+       309,
+       13.5
       ],
       "openmeteo": [
-       298,
-       13.3
+       307,
+       11.5
       ]
      }
     },
     {
      "time": "09:00",
-     "windDirDeg": 298,
-     "windKn": 14.8,
-     "gustKn": 27.0,
-     "rainMm": 0.0,
+     "windDirDeg": 306,
+     "windKn": 13.3,
+     "gustKn": 24.5,
+     "rainMm": 0.2,
      "rainProbPct": 12,
      "uvIndex": 3.0,
-     "airC": 21.1,
-     "cloudPct": 23,
-     "sky": "sun",
+     "airC": 21.6,
+     "cloudPct": 44,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       298,
-       15.4
+       307,
+       14.2
       ],
       "openmeteo": [
-       298,
-       14.2
+       305,
+       12.4
       ]
      }
     },
     {
      "time": "10:00",
-     "windDirDeg": 298,
-     "windKn": 15.9,
-     "gustKn": 30.7,
-     "rainMm": 0.0,
+     "windDirDeg": 308,
+     "windKn": 13.6,
+     "gustKn": 28.4,
+     "rainMm": 0.4,
      "rainProbPct": 14,
      "uvIndex": 4.9,
-     "airC": 23.2,
-     "cloudPct": 20,
-     "sky": "sun",
+     "airC": 22.7,
+     "cloudPct": 24,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       298,
-       16.2
+       308,
+       14.6
       ],
       "openmeteo": [
-       298,
-       15.7
+       307,
+       12.7
       ]
      }
     },
     {
      "time": "11:00",
-     "windDirDeg": 298,
-     "windKn": 16.1,
-     "gustKn": 36.5,
-     "rainMm": 0.1,
+     "windDirDeg": 309,
+     "windKn": 14.0,
+     "gustKn": 29.7,
+     "rainMm": 0.6,
      "rainProbPct": 28,
      "uvIndex": 6.5,
-     "airC": 24.5,
-     "cloudPct": 48,
-     "sky": "showers",
+     "airC": 23.8,
+     "cloudPct": 98,
+     "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       302,
-       15.9
+       311,
+       14.9
       ],
       "openmeteo": [
-       293,
-       16.2
+       307,
+       13.0
       ]
      }
     },
     {
      "time": "12:00",
-     "windDirDeg": 305,
-     "windKn": 13.9,
-     "gustKn": 34.0,
-     "rainMm": 1.6,
+     "windDirDeg": 313,
+     "windKn": 13.6,
+     "gustKn": 29.5,
+     "rainMm": 3.1,
      "rainProbPct": 49,
      "uvIndex": 3.3,
-     "airC": 25.2,
-     "cloudPct": 100,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       308,
-       15.3
-      ],
-      "openmeteo": [
-       302,
-       12.5
-      ]
-     }
-    },
-    {
-     "time": "13:00",
-     "windDirDeg": 317,
-     "windKn": 12.9,
-     "gustKn": 28.0,
-     "rainMm": 1.1,
-     "rainProbPct": 63,
-     "uvIndex": 6.0,
-     "airC": 21.2,
-     "cloudPct": 83,
+     "airC": 22.2,
+     "cloudPct": 62,
      "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
        316,
-       14.5
+       14.4
       ],
       "openmeteo": [
-       319,
-       11.3
+       310,
+       12.8
+      ]
+     }
+    },
+    {
+     "time": "13:00",
+     "windDirDeg": 319,
+     "windKn": 12.4,
+     "gustKn": 27.2,
+     "rainMm": 2.0,
+     "rainProbPct": 63,
+     "uvIndex": 6.0,
+     "airC": 21.2,
+     "cloudPct": 48,
+     "sky": "showers",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       315,
+       15.4
+      ],
+      "openmeteo": [
+       326,
+       9.4
       ]
      }
     },
     {
      "time": "14:00",
-     "windDirDeg": 314,
-     "windKn": 13.5,
-     "gustKn": 25.9,
-     "rainMm": 0.9,
+     "windDirDeg": 310,
+     "windKn": 15.3,
+     "gustKn": 29.4,
+     "rainMm": 0.6,
      "rainProbPct": 66,
      "uvIndex": 9.1,
      "airC": 23.8,
-     "cloudPct": 99,
+     "cloudPct": 100,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       310,
-       15.7
+       311,
+       16.4
       ],
       "openmeteo": [
-       319,
-       11.4
+       308,
+       14.3
       ]
      }
     },
     {
      "time": "15:00",
-     "windDirDeg": 306,
-     "windKn": 15.2,
-     "gustKn": 29.7,
-     "rainMm": 1.0,
+     "windDirDeg": 302,
+     "windKn": 16.6,
+     "gustKn": 29.9,
+     "rainMm": 0.9,
      "rainProbPct": 64,
      "uvIndex": 8.5,
-     "airC": 22.0,
-     "cloudPct": 99,
-     "sky": "rain",
+     "airC": 22.9,
+     "cloudPct": 48,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       307,
-       16.7
+       303,
+       18.3
       ],
       "openmeteo": [
-       305,
-       13.7
+       301,
+       14.9
       ]
      }
     },
     {
      "time": "16:00",
-     "windDirDeg": 303,
-     "windKn": 15.8,
-     "gustKn": 30.3,
+     "windDirDeg": 298,
+     "windKn": 17.7,
+     "gustKn": 31.9,
      "rainMm": 0.2,
      "rainProbPct": 61,
      "uvIndex": 7.5,
-     "airC": 22.5,
-     "cloudPct": 100,
-     "sky": "rain",
+     "airC": 23.8,
+     "cloudPct": 79,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       303,
-       17.8
+       298,
+       18.5
       ],
       "openmeteo": [
-       304,
-       13.7
+       299,
+       16.9
       ]
      }
     },
     {
      "time": "17:00",
-     "windDirDeg": 301,
-     "windKn": 16.6,
-     "gustKn": 29.4,
-     "rainMm": 0.4,
+     "windDirDeg": 294,
+     "windKn": 17.5,
+     "gustKn": 33.2,
+     "rainMm": 0.1,
      "rainProbPct": 58,
      "uvIndex": 5.8,
-     "airC": 23.2,
-     "cloudPct": 97,
-     "sky": "rain",
+     "airC": 23.9,
+     "cloudPct": 67,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       300,
-       17.5
+       294,
+       18.2
       ],
       "openmeteo": [
-       302,
-       15.8
+       294,
+       16.9
       ]
      }
     },
     {
      "time": "18:00",
-     "windDirDeg": 292,
-     "windKn": 16.8,
-     "gustKn": 29.9,
-     "rainMm": 0.1,
+     "windDirDeg": 291,
+     "windKn": 16.4,
+     "gustKn": 31.7,
+     "rainMm": 0.0,
      "rainProbPct": 54,
      "uvIndex": 3.9,
-     "airC": 22.7,
-     "cloudPct": 95,
-     "sky": "cloud",
+     "airC": 23.2,
+     "cloudPct": 80,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       295,
-       17.3
+       292,
+       17.4
       ],
       "openmeteo": [
        289,
-       16.3
+       15.5
       ]
      }
     },
     {
      "time": "19:00",
-     "windDirDeg": 291,
-     "windKn": 14.8,
-     "gustKn": 30.5,
-     "rainMm": 0.0,
+     "windDirDeg": 293,
+     "windKn": 16.0,
+     "gustKn": 29.0,
+     "rainMm": 0.2,
      "rainProbPct": 49,
      "uvIndex": 2.0,
-     "airC": 21.8,
-     "cloudPct": 100,
-     "sky": "cloud",
+     "airC": 22.3,
+     "cloudPct": 85,
+     "sky": "showers",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
        293,
-       16.2
+       17.5
       ],
       "openmeteo": [
-       290,
-       13.4
+       293,
+       14.5
       ]
      }
     },
     {
      "time": "20:00",
-     "windDirDeg": 297,
-     "windKn": 13.7,
-     "gustKn": 25.1,
-     "rainMm": 0.0,
+     "windDirDeg": 295,
+     "windKn": 16.4,
+     "gustKn": 28.4,
+     "rainMm": 0.2,
      "rainProbPct": 42,
      "uvIndex": 0.7,
-     "airC": 21.0,
-     "cloudPct": 66,
-     "sky": "partly",
+     "airC": 20.4,
+     "cloudPct": 98,
+     "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       296,
-       15.4
+       295,
+       17.1
       ],
       "openmeteo": [
-       299,
-       12.1
+       296,
+       15.7
       ]
      }
     }
@@ -943,7 +939,7 @@
    "date": "2026-12-11",
    "sunrise": "05:56",
    "sunset": "20:32",
-   "airMaxC": 26.7,
+   "airMaxC": 24.9,
    "waterTempC": 20.5,
    "tides": [
     {
@@ -971,342 +967,346 @@
    "slots": [
     {
      "time": "06:00",
-     "windDirDeg": 292,
-     "windKn": 9.6,
-     "gustKn": 16.5,
+     "windDirDeg": 286,
+     "windKn": 9.7,
+     "gustKn": 15.6,
      "rainMm": 0.0,
      "rainProbPct": 22,
      "uvIndex": 0.0,
      "airC": 17.2,
-     "cloudPct": 71,
-     "sky": "partly",
+     "cloudPct": 14,
+     "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       293,
-       11.0
+       288,
+       11.1
       ],
       "openmeteo": [
-       290,
-       8.2
+       285,
+       8.3
       ]
      }
     },
     {
      "time": "07:00",
-     "windDirDeg": 301,
+     "windDirDeg": 289,
      "windKn": 9.9,
      "gustKn": 15.7,
      "rainMm": 0.0,
      "rainProbPct": 25,
      "uvIndex": 0.2,
-     "airC": 18.3,
-     "cloudPct": 46,
-     "sky": "partly",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       300,
-       10.9
-      ],
-      "openmeteo": [
-       302,
-       8.9
-      ]
-     }
-    },
-    {
-     "time": "08:00",
-     "windDirDeg": 307,
-     "windKn": 10.8,
-     "gustKn": 20.0,
-     "rainMm": 0.0,
-     "rainProbPct": 28,
-     "uvIndex": 0.8,
-     "airC": 20.0,
-     "cloudPct": 56,
-     "sky": "partly",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       310,
-       10.9
-      ],
-      "openmeteo": [
-       305,
-       10.7
-      ]
-     }
-    },
-    {
-     "time": "09:00",
-     "windDirDeg": 321,
-     "windKn": 10.6,
-     "gustKn": 21.0,
-     "rainMm": 0.1,
-     "rainProbPct": 30,
-     "uvIndex": 2.8,
-     "airC": 21.9,
-     "cloudPct": 99,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       324,
-       11.6
-      ],
-      "openmeteo": [
-       318,
-       9.7
-      ]
-     }
-    },
-    {
-     "time": "10:00",
-     "windDirDeg": 342,
-     "windKn": 11.2,
-     "gustKn": 20.2,
-     "rainMm": 0.3,
-     "rainProbPct": 35,
-     "uvIndex": 4.9,
-     "airC": 22.2,
-     "cloudPct": 99,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       341,
-       12.6
-      ],
-      "openmeteo": [
-       342,
-       9.9
-      ]
-     }
-    },
-    {
-     "time": "11:00",
-     "windDirDeg": 350,
-     "windKn": 12.5,
-     "gustKn": 24.3,
-     "rainMm": 0.3,
-     "rainProbPct": 43,
-     "uvIndex": 6.5,
-     "airC": 21.7,
-     "cloudPct": 91,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       349,
-       14.1
-      ],
-      "openmeteo": [
-       352,
-       10.9
-      ]
-     }
-    },
-    {
-     "time": "12:00",
-     "windDirDeg": 344,
-     "windKn": 12.8,
-     "gustKn": 26.4,
-     "rainMm": 0.3,
-     "rainProbPct": 53,
-     "uvIndex": 8.1,
-     "airC": 23.3,
-     "cloudPct": 98,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       342,
-       15.1
-      ],
-      "openmeteo": [
-       347,
-       10.5
-      ]
-     }
-    },
-    {
-     "time": "13:00",
-     "windDirDeg": 325,
-     "windKn": 13.9,
-     "gustKn": 25.5,
-     "rainMm": 0.2,
-     "rainProbPct": 61,
-     "uvIndex": 8.4,
-     "airC": 24.5,
-     "cloudPct": 89,
-     "sky": "rain",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       325,
-       16.5
-      ],
-      "openmeteo": [
-       324,
-       11.3
-      ]
-     }
-    },
-    {
-     "time": "14:00",
-     "windDirDeg": 304,
-     "windKn": 15.2,
-     "gustKn": 29.9,
-     "rainMm": 0.2,
-     "rainProbPct": 66,
-     "uvIndex": 9.2,
-     "airC": 26.2,
-     "cloudPct": 64,
-     "sky": "showers",
-     "src": "metno+openmeteo",
-     "models": {
-      "metno": [
-       308,
-       17.5
-      ],
-      "openmeteo": [
-       300,
-       12.8
-      ]
-     }
-    },
-    {
-     "time": "15:00",
-     "windDirDeg": 296,
-     "windKn": 17.3,
-     "gustKn": 33.6,
-     "rainMm": 0.1,
-     "rainProbPct": 71,
-     "uvIndex": 8.7,
-     "airC": 25.8,
+     "airC": 18.0,
      "cloudPct": 22,
      "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       297,
-       18.6
+       291,
+       10.7
       ],
       "openmeteo": [
-       294,
-       16.0
+       287,
+       9.1
+      ]
+     }
+    },
+    {
+     "time": "08:00",
+     "windDirDeg": 293,
+     "windKn": 10.0,
+     "gustKn": 18.1,
+     "rainMm": 0.0,
+     "rainProbPct": 28,
+     "uvIndex": 0.8,
+     "airC": 19.4,
+     "cloudPct": 32,
+     "sky": "sun",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       292,
+       10.6
+      ],
+      "openmeteo": [
+       293,
+       9.5
+      ]
+     }
+    },
+    {
+     "time": "09:00",
+     "windDirDeg": 293,
+     "windKn": 10.0,
+     "gustKn": 19.8,
+     "rainMm": 0.0,
+     "rainProbPct": 30,
+     "uvIndex": 2.8,
+     "airC": 20.9,
+     "cloudPct": 45,
+     "sky": "partly",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       296,
+       10.2
+      ],
+      "openmeteo": [
+       291,
+       9.8
+      ]
+     }
+    },
+    {
+     "time": "10:00",
+     "windDirDeg": 304,
+     "windKn": 9.4,
+     "gustKn": 19.4,
+     "rainMm": 0.0,
+     "rainProbPct": 35,
+     "uvIndex": 4.9,
+     "airC": 22.3,
+     "cloudPct": 42,
+     "sky": "partly",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       305,
+       10.1
+      ],
+      "openmeteo": [
+       304,
+       8.7
+      ]
+     }
+    },
+    {
+     "time": "11:00",
+     "windDirDeg": 324,
+     "windKn": 9.5,
+     "gustKn": 18.3,
+     "rainMm": 0.1,
+     "rainProbPct": 43,
+     "uvIndex": 6.5,
+     "airC": 23.8,
+     "cloudPct": 80,
+     "sky": "showers",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       328,
+       10.9
+      ],
+      "openmeteo": [
+       319,
+       8.1
+      ]
+     }
+    },
+    {
+     "time": "12:00",
+     "windDirDeg": 349,
+     "windKn": 10.7,
+     "gustKn": 18.1,
+     "rainMm": 0.6,
+     "rainProbPct": 53,
+     "uvIndex": 8.1,
+     "airC": 23.5,
+     "cloudPct": 59,
+     "sky": "showers",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       351,
+       13.1
+      ],
+      "openmeteo": [
+       347,
+       8.3
+      ]
+     }
+    },
+    {
+     "time": "13:00",
+     "windDirDeg": 0,
+     "windKn": 13.3,
+     "gustKn": 25.5,
+     "rainMm": 1.2,
+     "rainProbPct": 61,
+     "uvIndex": 8.4,
+     "airC": 21.9,
+     "cloudPct": 95,
+     "sky": "rain",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       360,
+       15.1
+      ],
+      "openmeteo": [
+       1,
+       11.4
+      ]
+     }
+    },
+    {
+     "time": "14:00",
+     "windDirDeg": 359,
+     "windKn": 11.4,
+     "gustKn": 22.7,
+     "rainMm": 1.1,
+     "rainProbPct": 66,
+     "uvIndex": 9.2,
+     "airC": 21.5,
+     "cloudPct": 98,
+     "sky": "rain",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       356,
+       14.3
+      ],
+      "openmeteo": [
+       5,
+       8.6
+      ]
+     }
+    },
+    {
+     "time": "15:00",
+     "windDirDeg": 341,
+     "windKn": 10.8,
+     "gustKn": 25.5,
+     "rainMm": 1.2,
+     "rainProbPct": 71,
+     "uvIndex": 8.7,
+     "airC": 21.9,
+     "cloudPct": 94,
+     "sky": "rain",
+     "src": "metno+openmeteo",
+     "models": {
+      "metno": [
+       345,
+       15.0
+      ],
+      "openmeteo": [
+       334,
+       6.6
       ]
      }
     },
     {
      "time": "16:00",
-     "windDirDeg": 289,
-     "windKn": 18.2,
-     "gustKn": 36.5,
-     "rainMm": 0.1,
+     "windDirDeg": 330,
+     "windKn": 11.8,
+     "gustKn": 22.0,
+     "rainMm": 0.2,
      "rainProbPct": 75,
      "uvIndex": 7.0,
-     "airC": 25.8,
-     "cloudPct": 91,
+     "airC": 22.7,
+     "cloudPct": 98,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       290,
-       18.8
+       331,
+       14.5
       ],
       "openmeteo": [
-       289,
-       17.7
+       330,
+       9.1
       ]
      }
     },
     {
      "time": "17:00",
-     "windDirDeg": 285,
-     "windKn": 17.1,
-     "gustKn": 36.3,
+     "windDirDeg": 319,
+     "windKn": 13.0,
+     "gustKn": 24.3,
      "rainMm": 0.2,
      "rainProbPct": 81,
      "uvIndex": 3.5,
-     "airC": 24.6,
-     "cloudPct": 99,
+     "airC": 23.3,
+     "cloudPct": 100,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       286,
-       17.9
+       321,
+       16.4
       ],
       "openmeteo": [
-       284,
-       16.2
+       317,
+       9.6
       ]
      }
     },
     {
      "time": "18:00",
-     "windDirDeg": 285,
-     "windKn": 15.9,
-     "gustKn": 30.3,
+     "windDirDeg": 302,
+     "windKn": 13.7,
+     "gustKn": 24.7,
      "rainMm": 0.2,
      "rainProbPct": 88,
      "uvIndex": 0.4,
-     "airC": 23.4,
-     "cloudPct": 85,
-     "sky": "showers",
+     "airC": 22.9,
+     "cloudPct": 100,
+     "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       284,
-       17.6
+       303,
+       15.2
       ],
       "openmeteo": [
-       286,
-       14.2
+       300,
+       12.2
       ]
      }
     },
     {
      "time": "19:00",
-     "windDirDeg": 285,
-     "windKn": 14.4,
-     "gustKn": 26.4,
+     "windDirDeg": 291,
+     "windKn": 14.6,
+     "gustKn": 26.8,
      "rainMm": 0.2,
      "rainProbPct": 92,
      "uvIndex": 0.3,
-     "airC": 22.3,
-     "cloudPct": 97,
+     "airC": 21.8,
+     "cloudPct": 98,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       285,
-       15.9
+       295,
+       14.8
       ],
       "openmeteo": [
-       286,
-       12.9
+       288,
+       14.4
       ]
      }
     },
     {
      "time": "20:00",
      "windDirDeg": 293,
-     "windKn": 11.8,
-     "gustKn": 23.5,
-     "rainMm": 0.5,
+     "windKn": 13.0,
+     "gustKn": 25.9,
+     "rainMm": 0.2,
      "rainProbPct": 92,
      "uvIndex": 0.2,
-     "airC": 21.3,
-     "cloudPct": 73,
-     "sky": "rain",
-     "src": "openmeteo",
+     "airC": 21.0,
+     "cloudPct": 68,
+     "sky": "showers",
+     "src": "metno+openmeteo",
      "models": {
+      "metno": [
+       294,
+       13.9
+      ],
       "openmeteo": [
        293,
-       11.8
+       12.1
       ]
      }
     }
@@ -1388,7 +1388,7 @@
    "date": "2026-12-12",
    "sunrise": "05:56",
    "sunset": "20:32",
-   "airMaxC": 22.5,
+   "airMaxC": 23.5,
    "waterTempC": 20.7,
    "tides": [
     {
@@ -1416,34 +1416,34 @@
    "slots": [
     {
      "time": "06:00",
-     "windDirDeg": 297,
-     "windKn": 14.6,
-     "gustKn": 26.0,
-     "rainMm": 1.3,
+     "windDirDeg": 311,
+     "windKn": 10.6,
+     "gustKn": 18.9,
+     "rainMm": 0.0,
      "rainProbPct": 54,
      "uvIndex": 0.0,
-     "airC": 18.7,
-     "cloudPct": 100,
-     "sky": "showers",
+     "airC": 18.9,
+     "cloudPct": 37,
+     "sky": "partly",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       297,
-       14.6
+       311,
+       10.6
       ]
      }
     },
     {
      "time": "07:00",
-     "windDirDeg": 296,
-     "windKn": 12.8,
-     "gustKn": 26.2,
-     "rainMm": 2.0,
+     "windDirDeg": 303,
+     "windKn": 11.7,
+     "gustKn": 20.0,
+     "rainMm": 0.0,
      "rainProbPct": 45,
      "uvIndex": 0.2,
-     "airC": 18.8,
-     "cloudPct": 100,
-     "sky": "showers",
+     "airC": 19.5,
+     "cloudPct": 77,
+     "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
@@ -1451,117 +1451,117 @@
        12.2
       ],
       "openmeteo": [
-       291,
-       13.3
+       304,
+       11.2
       ]
      }
     },
     {
      "time": "08:00",
-     "windDirDeg": 263,
-     "windKn": 10.7,
-     "gustKn": 23.5,
-     "rainMm": 0.4,
+     "windDirDeg": 299,
+     "windKn": 12.2,
+     "gustKn": 22.2,
+     "rainMm": 0.9,
      "rainProbPct": 36,
      "uvIndex": 1.4,
-     "airC": 18.9,
-     "cloudPct": 70,
+     "airC": 20.3,
+     "cloudPct": 99,
      "sky": "rain",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       263,
-       10.7
+       299,
+       12.2
       ]
      }
     },
     {
      "time": "09:00",
-     "windDirDeg": 255,
-     "windKn": 9.7,
-     "gustKn": 19.4,
-     "rainMm": 0.0,
+     "windDirDeg": 285,
+     "windKn": 13.7,
+     "gustKn": 25.1,
+     "rainMm": 2.4,
      "rainProbPct": 27,
      "uvIndex": 3.0,
-     "airC": 19.0,
-     "cloudPct": 41,
-     "sky": "partly",
+     "airC": 19.4,
+     "cloudPct": 100,
+     "sky": "storm",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       255,
-       9.7
+       285,
+       13.7
       ]
      }
     },
     {
      "time": "10:00",
-     "windDirDeg": 257,
-     "windKn": 12.7,
+     "windDirDeg": 275,
+     "windKn": 11.6,
      "gustKn": 24.3,
-     "rainMm": 0.0,
+     "rainMm": 0.7,
      "rainProbPct": 20,
      "uvIndex": 5.0,
-     "airC": 20.5,
-     "cloudPct": 23,
-     "sky": "partly",
+     "airC": 19.9,
+     "cloudPct": 81,
+     "sky": "rain",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       257,
-       12.7
+       275,
+       11.6
       ]
      }
     },
     {
      "time": "11:00",
-     "windDirDeg": 258,
-     "windKn": 13.9,
-     "gustKn": 27.2,
-     "rainMm": 0.0,
+     "windDirDeg": 253,
+     "windKn": 11.5,
+     "gustKn": 25.3,
+     "rainMm": 0.2,
      "rainProbPct": 16,
      "uvIndex": 6.8,
-     "airC": 21.7,
-     "cloudPct": 41,
-     "sky": "partly",
+     "airC": 21.4,
+     "cloudPct": 87,
+     "sky": "rain",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       258,
-       13.9
+       253,
+       11.5
       ]
      }
     },
     {
      "time": "12:00",
-     "windDirDeg": 255,
-     "windKn": 14.4,
-     "gustKn": 28.2,
-     "rainMm": 0.0,
+     "windDirDeg": 260,
+     "windKn": 10.8,
+     "gustKn": 22.5,
+     "rainMm": 0.1,
      "rainProbPct": 15,
      "uvIndex": 8.2,
-     "airC": 22.3,
-     "cloudPct": 30,
-     "sky": "partly",
+     "airC": 22.4,
+     "cloudPct": 8,
+     "sky": "rain",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       255,
-       14.4
+       260,
+       10.8
       ]
      }
     },
     {
      "time": "13:00",
-     "windDirDeg": 258,
-     "windKn": 15.2,
-     "gustKn": 29.9,
+     "windDirDeg": 257,
+     "windKn": 13.6,
+     "gustKn": 24.3,
      "rainMm": 0.0,
      "rainProbPct": 16,
      "uvIndex": 9.1,
-     "airC": 22.5,
-     "cloudPct": 34,
-     "sky": "partly",
+     "airC": 23.5,
+     "cloudPct": 19,
+     "sky": "sun",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
@@ -1569,116 +1569,116 @@
        15.2
       ],
       "openmeteo": [
-       258,
-       15.3
+       257,
+       12.1
       ]
      }
     },
     {
      "time": "14:00",
-     "windDirDeg": 255,
-     "windKn": 15.3,
-     "gustKn": 30.5,
-     "rainMm": 0.1,
+     "windDirDeg": 259,
+     "windKn": 12.3,
+     "gustKn": 24.7,
+     "rainMm": 0.0,
      "rainProbPct": 22,
      "uvIndex": 9.2,
-     "airC": 22.4,
-     "cloudPct": 32,
-     "sky": "rain",
+     "airC": 23.1,
+     "cloudPct": 3,
+     "sky": "sun",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       255,
-       15.3
+       259,
+       12.3
       ]
      }
     },
     {
      "time": "15:00",
-     "windDirDeg": 251,
-     "windKn": 15.0,
-     "gustKn": 30.5,
-     "rainMm": 0.1,
+     "windDirDeg": 253,
+     "windKn": 13.5,
+     "gustKn": 26.8,
+     "rainMm": 0.0,
      "rainProbPct": 31,
      "uvIndex": 8.6,
-     "airC": 21.9,
-     "cloudPct": 27,
-     "sky": "rain",
+     "airC": 22.9,
+     "cloudPct": 7,
+     "sky": "sun",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       251,
-       15.0
+       253,
+       13.5
       ]
      }
     },
     {
      "time": "16:00",
-     "windDirDeg": 246,
-     "windKn": 14.4,
-     "gustKn": 30.3,
-     "rainMm": 0.1,
+     "windDirDeg": 253,
+     "windKn": 14.5,
+     "gustKn": 28.6,
+     "rainMm": 0.0,
      "rainProbPct": 37,
      "uvIndex": 7.5,
-     "airC": 21.3,
-     "cloudPct": 23,
-     "sky": "rain",
+     "airC": 22.2,
+     "cloudPct": 30,
+     "sky": "partly",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       246,
-       14.4
+       253,
+       14.5
       ]
      }
     },
     {
      "time": "17:00",
-     "windDirDeg": 238,
-     "windKn": 13.6,
-     "gustKn": 29.9,
-     "rainMm": 0.1,
+     "windDirDeg": 252,
+     "windKn": 14.4,
+     "gustKn": 28.4,
+     "rainMm": 0.0,
      "rainProbPct": 39,
      "uvIndex": 5.8,
-     "airC": 20.6,
-     "cloudPct": 20,
-     "sky": "rain",
+     "airC": 21.4,
+     "cloudPct": 77,
+     "sky": "partly",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       238,
-       13.6
+       252,
+       14.4
       ]
      }
     },
     {
      "time": "18:00",
-     "windDirDeg": 230,
-     "windKn": 12.8,
-     "gustKn": 29.2,
+     "windDirDeg": 253,
+     "windKn": 14.2,
+     "gustKn": 27.6,
      "rainMm": 0.1,
      "rainProbPct": 39,
      "uvIndex": 3.9,
-     "airC": 19.8,
-     "cloudPct": 17,
+     "airC": 20.5,
+     "cloudPct": 53,
      "sky": "rain",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       230,
-       12.8
+       253,
+       14.2
       ]
      }
     },
     {
      "time": "19:00",
-     "windDirDeg": 230,
-     "windKn": 11.8,
-     "gustKn": 28.0,
+     "windDirDeg": 244,
+     "windKn": 12.6,
+     "gustKn": 27.0,
      "rainMm": 0.1,
      "rainProbPct": 35,
      "uvIndex": 2.1,
-     "airC": 18.8,
-     "cloudPct": 15,
+     "airC": 19.5,
+     "cloudPct": 34,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
@@ -1687,27 +1687,27 @@
        11.7
       ],
       "openmeteo": [
-       222,
-       11.9
+       249,
+       13.5
       ]
      }
     },
     {
      "time": "20:00",
-     "windDirDeg": 217,
-     "windKn": 10.7,
-     "gustKn": 26.4,
+     "windDirDeg": 244,
+     "windKn": 11.8,
+     "gustKn": 26.6,
      "rainMm": 0.0,
      "rainProbPct": 26,
      "uvIndex": 0.7,
-     "airC": 17.7,
-     "cloudPct": 11,
-     "sky": "sun",
+     "airC": 18.5,
+     "cloudPct": 28,
+     "sky": "partly",
      "src": "openmeteo",
      "models": {
       "openmeteo": [
-       217,
-       10.7
+       244,
+       11.8
       ]
      }
     }
@@ -1794,7 +1794,7 @@
   {
    "source": "LINZ",
    "role": "primary",
-   "at": "2026-12-09T07:27:20+13:00",
+   "at": "2026-12-09T08:23:40+13:00",
    "ok": true,
    "years": [
     2026,
@@ -1819,7 +1819,7 @@
    "source": "tides4fishing",
    "role": "cross-check",
    "url": "https://tides4fishing.com/nz/auckland/mahurangi-harbour",
-   "at": "2026-12-09T07:27:20+13:00",
+   "at": "2026-12-09T08:23:40+13:00",
    "ok": true,
    "bySource": {
     "2026-12-09": "official",
@@ -1830,7 +1830,7 @@
   }
  ],
  "observations": {
-  "fetched": "2026-12-09T07:27:20+13:00",
+  "fetched": "2026-12-09T08:23:40+13:00",
   "kind": "home",
   "blend": true,
   "stations": [
@@ -1840,12 +1840,12 @@
     "kind": "home",
     "lat": -36.435,
     "lon": 174.74,
-    "time": "2026-12-09T07:27:22+13:00",
-    "windKn": 0.2,
-    "gustKn": 2.2,
-    "windDirDeg": 194,
-    "airC": 14.8,
-    "pressureHpa": 1015.9,
+    "time": "2026-12-09T08:23:38+13:00",
+    "windKn": 3.0,
+    "gustKn": 4.3,
+    "windDirDeg": 231,
+    "airC": 15.8,
+    "pressureHpa": 1016.3,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.5,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW15",
@@ -1857,12 +1857,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-09T07:26:47+13:00",
+    "time": "2026-12-09T08:22:47+13:00",
     "windKn": 1.0,
     "gustKn": 1.4,
-    "windDirDeg": 308,
-    "airC": 16.9,
-    "pressureHpa": 1011.2,
+    "windDirDeg": 248,
+    "airC": 20.6,
+    "pressureHpa": 1011.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.5,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL2",
@@ -1874,12 +1874,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-09T07:27:16+13:00",
-    "windKn": 1.6,
+    "time": "2026-12-09T08:23:34+13:00",
+    "windKn": 1.7,
     "gustKn": 1.9,
-    "windDirDeg": 352,
-    "airC": 15.9,
-    "pressureHpa": 1009.9,
+    "windDirDeg": 24,
+    "airC": 18.1,
+    "pressureHpa": 1010.5,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.6,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL1",
@@ -1891,12 +1891,12 @@
     "kind": "home",
     "lat": -36.397,
     "lon": 174.724,
-    "time": "2026-12-09T07:26:32+13:00",
-    "windKn": 0.4,
-    "gustKn": 0.0,
-    "windDirDeg": 33,
-    "airC": 14.4,
-    "pressureHpa": 1020.2,
+    "time": "2026-12-09T08:23:29+13:00",
+    "windKn": 1.0,
+    "gustKn": 1.0,
+    "windDirDeg": 65,
+    "airC": 16.2,
+    "pressureHpa": 1020.6,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.7,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW128",
@@ -1908,12 +1908,12 @@
     "kind": "home",
     "lat": -36.473,
     "lon": 174.734,
-    "time": "2026-12-09T07:27:23+13:00",
-    "windKn": 0.0,
-    "gustKn": 0.0,
-    "windDirDeg": 260,
-    "airC": 15.1,
-    "pressureHpa": 1012.1,
+    "time": "2026-12-09T08:23:32+13:00",
+    "windKn": 0.8,
+    "gustKn": 1.0,
+    "windDirDeg": 267,
+    "airC": 16.2,
+    "pressureHpa": 1012.6,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.2,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW125",
@@ -1925,12 +1925,12 @@
     "kind": "home",
     "lat": -36.474,
     "lon": 174.735,
-    "time": "2026-12-09T07:27:18+13:00",
-    "windKn": 0.0,
-    "gustKn": 0.0,
-    "windDirDeg": 273,
+    "time": "2026-12-09T08:23:30+13:00",
+    "windKn": 1.0,
+    "gustKn": 1.0,
+    "windDirDeg": 297,
     "airC": null,
-    "pressureHpa": 1018.5,
+    "pressureHpa": 1019.0,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.5,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW107",
@@ -1942,13 +1942,13 @@
     "kind": "home",
     "lat": -36.342522,
     "lon": 174.759415,
-    "time": "2026-12-09T07:15:01+13:00",
+    "time": "2026-12-09T08:15:12+13:00",
     "windKn": 0.0,
     "gustKn": 0.0,
     "windDirDeg": 210,
-    "airC": 13.3,
-    "pressureHpa": 1014.6,
-    "rainRateMmH": 0.2,
+    "airC": 15.5,
+    "pressureHpa": 1015.2,
+    "rainRateMmH": 0.0,
     "rainTodayMm": 0.5,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKWOR11",
     "via": "api"
@@ -1959,12 +1959,12 @@
     "kind": "home",
     "lat": -36.34,
     "lon": 174.742,
-    "time": "2026-12-09T07:27:12+13:00",
-    "windKn": 0.0,
-    "gustKn": 0.0,
-    "windDirDeg": 270,
-    "airC": 14.7,
-    "pressureHpa": 1009.9,
+    "time": "2026-12-09T08:23:44+13:00",
+    "windKn": 2.7,
+    "gustKn": 4.3,
+    "windDirDeg": 177,
+    "airC": 16.5,
+    "pressureHpa": 1010.1,
     "rainRateMmH": 0.0,
     "rainTodayMm": 1.2,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW99",
@@ -2018,7 +2018,7 @@
   }
  },
  "safeswim": {
-  "updated": "2026-12-09T07:27:20+13:00",
+  "updated": "2026-12-09T08:23:40+13:00",
   "source": {
    "what": "Water quality",
    "name": "Safeswim",
