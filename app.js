@@ -3,7 +3,7 @@
 "use strict";
 
 const TZ = "Pacific/Auckland";
-const APP_VERSION = "2026-12-14";   // bump with data/version.txt when app.js/style.css/index.html change
+const APP_VERSION = "2026-12-14b";   // bump with data/version.txt when app.js/style.css/index.html change
 const PREF_KEY = "snells-beach-prefs-v1";
 const DEFAULT_PREFS = { activities: ["hangout"], drive: 1, dog: false };
 const ACT = {
@@ -438,11 +438,6 @@ function beachNotice(b, iso) {
   const when = n.since ? `<small>Reported ${esc(fmtDate(n.since, { day: "numeric", month: "short", year: "numeric" }))}</small>` : "";
   return `<div class="notice caution">${icon("warn")}<span><b>${esc(n.text)}</b>${when}</span></div>`;
 }
-function noticeBadge(b, iso) {
-  const n = activeNotice(b, iso);
-  return n ? `<span class="badge caution">${esc(n.short || n.text)}</span>` : "";
-}
-
 function closedWhy(b) {
   if (b.closedUntil) {
     const d = fmtDate(b.closedUntil, { day: "numeric", month: "short", year: "numeric" });
@@ -641,7 +636,7 @@ function uvHint(inRange) {
   const when = start === end ? uvHour(start) : `${uvHour(start)}–${uvHour(end + 60)}`;
   return `UV ${peak.b.label} ${when}`;
 }
-function heatEdge(R, isToday, now, { labels = false } = {}) {
+function heatEdge(R, isToday, now, { labels = false, uvOnly = false } = {}) {
   const evals = R?.evals || [];
   if (!evals.length) return "";
   const W = (60 / (HX1 - HX0) * 100).toFixed(2);
@@ -660,11 +655,12 @@ function heatEdge(R, isToday, now, { labels = false } = {}) {
     return `<i class="uv-${b.key}${past}" style="left:${HP(e.t - 30)}%;width:${W}%" title="${fmtTime(e.t)}: ${tip}" aria-label="${esc(tip)}"></i>`;
   }).join("");
   const uvVals = inRange.map((e) => uvBand(e.slot?.uvIndex)).filter(Boolean);
-  const hint = labels ? uvHint(inRange) : "";
+  const hint = labels || uvOnly ? uvHint(inRange) : "";
   const peak = uvVals.reduce((a, b) => (!a || b.n > a.n ? b : a), null);
   const uvAria = !uvVals.length ? "" : (hint ? `${hint}, peak ${peak.n}` : `peak UV ${peak.n} ${peak.label}`);
   const uvRail = uvSegs ? `<div class="uvrail" role="img" aria-label="${esc("UV index, 6am to 9pm" + (uvAria ? `. ${uvAria}` : ""))}">${uvSegs}</div>` : "";
   const hintEl = hint ? `<div class="uvhint">${esc(hint)}</div>` : "";
+  if (uvOnly) return uvRail ? `<div class="heat uvonly">${uvRail}${hintEl}</div>` : "";
   const label = "Hour by hour rating, 6am to 9pm" + (uvAria ? `. ${uvAria}` : "");
   return `<div class="heat${labels ? " lbl" : ""}${uvRail ? " has-uv" : ""}" role="img" aria-label="${esc(label)}">${ax}<div class="hrail">${segs}${dot}</div>${uvRail}${hintEl}</div>`;
 }
@@ -718,29 +714,61 @@ function nowLater(today, tomorrow, now, prefs) {
   return `<div class="nlgrid">${nowCard}${laterCard}</div>`;
 }
 
-/* Hour-by-hour coloured blocks for the top beaches, with a now marker. */
-function timeline(today, now, { limit = 6, label = "Hour by hour, best beaches" } = {}) {
+/* Every beach, hour by hour, in one card. Rows are in rank order (the same ranking the picks use) and
+   each row is a <details>: tap the title/bar to open that beach's full detail inline, tap again to close. */
+function beachSection(today, now, prefs, elig, fc) {
   const x0 = 6 * 60, x1 = 21 * 60, span = x1 - x0;
   const P = (m) => ((m - x0) / span * 100).toFixed(2);
-  const rows = today.all.filter((R) => R.eligible)
-    .map((R) => ({ R, top: Math.max(0, ...R.evals.map((e) => e.score)) }))
-    .sort((a, b) => b.top - a.top).filter((x, i, arr) => arr.findIndex((y) => y.R.b.id === x.R.b.id) === i).slice(0, limit);
   const isToday = today.ctx.isToday;
   const nowM = isToday && now.min > x0 && now.min < x1 ? `<i class="tl-now" style="left:${P(now.min)}%"></i>` : "";
   const night = `<i class="tl-night" style="left:0;width:${P(clamp(today.sr, x0, x1))}%"></i><i class="tl-night" style="left:${P(clamp(today.ss, x0, x1))}%;right:0"></i>`;
   const axis = [6, 9, 12, 15, 18, 21].map((h) => `<span style="left:${P(h * 60)}%">${h === 12 ? "12pm" : h > 12 ? h - 12 + (h === 18 || h === 21 ? "pm" : "") : h + "am"}</span>`).join("");
-  return `<section class="card tl${limit > 6 ? " full" : ""}" aria-label="${esc(label)}">
-    <div class="tl-axis">${axis}</div>
-    ${rows.map(({ R }) => `<div class="tl-row"><span class="tl-name">${bname(R.b)}</span><div class="tl-bar">${night}${R.evals.map((e) => {
+  const open = STATE.open || (STATE.open = new Set());
+  const rows = today.picks.map((r, i) => {
+    const id = r.b.id || r.b.name;
+    const rank = elig.indexOf(r) + 1;           // 0 = not ranked (filtered out or closed)
+    const isTop = r.eligible && r === elig[0];
+    const nt = activeNotice(r.b, today.day.date);
+    const flags = (nt ? `<span class="tl-flag" title="${esc(nt.short || nt.text)}">${icon("warn")}</span>` : "")
+      + (wqAlert(r.b) ? `<span class="tl-flag bad" title="${esc(r.b.wq.label || "Not suitable for swimming")}">${icon("x")}</span>` : "");
+    const bars = r.evals.map((e) => {
       const k = rating(e.score).key, past = isToday && e.t + 30 < now.min;
       return `<i class="tl-b k-${k}${past ? " past" : ""}${e.wet >= 0.4 ? " wet" : ""}" style="left:${P(e.t - 30)}%;width:${(60 / span * 100).toFixed(2)}%" title="${fmtTime(e.t)}: ${rating(e.score).label}"></i>`;
-    }).join("")}${nowM}</div></div>`).join("")}
+    }).join("");
+    const closedNote = r.b.closed ? `<div class="notice warn">${icon("dot")}<span>${esc(r.b.closedReason || closedWhy(r.b))}${r.b.closedSource ? ` · <a href="${esc(r.b.closedSource)}" rel="noopener">source</a>` : ""}</span></div>` : "";
+    const filterNote = !r.eligible && !r.b.closed ? `<div class="notice">${icon("dot")}<span><b>${esc(r.filters.join(" · "))}</b>. Change the drive or dog setting above to include it.</span></div>` : "";
+    const dogLine = r.dog ? `<p class="dogrule">${icon("dog")}<span>${esc(r.dog.text)}${r.b.dog?.source ? ` · <a href="${esc(r.b.dog.source)}" rel="noopener">source</a>` : ""}${r.b.dog?.verified === false ? " · <b>unverified, check signs</b>" : ""}</span></p>` : "";
+    const uv = r.eligible ? heatEdge(fullOf(today, r), isToday, now, { uvOnly: true }) : "";
+    return `<details class="tl-item${r.eligible ? "" : " off"}${r.b.closed ? " is-closed" : ""}" data-beach="${esc(id)}" data-rank="${i + 1}" data-top="${isTop ? "yes" : "no"}" data-eligible="${r.eligible ? "yes" : "no"}"${open.has(id) ? " open" : ""}>
+      <summary class="tl-row">
+        <span class="tl-name"><span class="tl-nm">${rank ? `<span class="tl-rank">${rank} ·</span> ` : ""}${bname(r.b)}</span>${flags}${icon("chev", "ic tl-chev")}</span>
+        ${r.eligible ? `<span class="tl-bar">${night}${bars}${nowM}</span>` : `<span class="tl-why"><span class="why">${esc(r.filters.join(" · "))}</span></span>`}
+      </summary>
+      <div class="tl-detail">
+        <p class="tl-sub">${esc(r.b.area)} · ${r.b.driveMin} min drive</p>
+        ${closedNote}${filterNote}
+        ${beachNotice(r.b, today.day.date)}
+        ${wqNotice(r.b)}
+        <p class="when sm">${icon("clock")}<b>${esc(r.window)}</b></p>
+        ${windPair(fc, today.day, r.b, now, { at: r.done ? null : r.start })}
+        ${chips(r, r.act, { ...prefs, dog: true })}
+        ${bullets(reasons(r, r.act))}
+        ${uv}
+        <ul class="notes">${(r.b.notes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+        ${dogLine}
+      </div>
+    </details>`;
+  }).join("");
+  return `<section class="card tl full" data-section="all_beaches" aria-label="Every beach, hour by hour">
+    <p class="tl-hint">Best first. Tap a beach for the full detail.</p>
+    <div class="tl-axis">${axis}</div>
+    ${rows}
     <p class="legend tl-legend"><span><i class="k-great"></i>Great</span><span><i class="k-good"></i>Good</span><span><i class="k-meh"></i>Meh</span><span><i class="k-nope"></i>Nope</span><span><i class="wetkey"></i>Rain</span></p>
   </section>`;
 }
 
 /* ---------- today's strip: hourly wind + tide curve ---------- */
-function todayStrip(day, tides, ctx) {
+function todayStrip(day, tides, ctx, rainHtml = "") {
   const x0 = 6 * 60, x1 = 20 * 60, Wd = 700, H = 92;
   const X = (m) => ((m - x0) / (x1 - x0)) * Wd;
   const slots = (day.slots || []).filter((s) => { const t = hm(s.time); return t > x0 && t < x1 && (t / 60) % 2 === 1; });
@@ -769,7 +797,7 @@ function todayStrip(day, tides, ctx) {
     const p = s.rainProbPct;
     return `<div class="hr${past ? " past" : ""}" style="left:${(X(hm(s.time)) / Wd * 100).toFixed(2)}%"><span class="t">${fmtTime(hm(s.time)).replace(":00", "")}</span>${skyIcon(s.sky)}<span class="pp">${p != null && p >= 20 ? p + "%" : "&nbsp;"}</span>${s.windKn < 5 ? `<span class="lt">light</span>` : arrow(s.windDirDeg)}<b>${Math.round(s.windKn)}</b><span class="d">${s.windKn < 5 ? "var" : dir16(s.windDirDeg)}</span></div>`;
   }).join("");
-  return `<section class="card strip" aria-label="Today hour by hour"><div class="hours">${cols}</div><div class="tidewrap">${svg}</div><p class="legend"><span>${icon("tide")}Tide · Mahurangi Harbour</span><span>rain % · wind kn (arrow = blowing to)</span></p></section>`;
+  return `<section class="card strip" aria-label="Today hour by hour"><div class="hours">${cols}</div><div class="tidewrap">${svg}</div><p class="legend"><span>${icon("tide")}Tide · Mahurangi Harbour</span><span>rain % · wind kn (arrow = blowing to)</span></p>${rainHtml}</section>`;
 }
 
 /* ---------- live station readings ---------- */
@@ -1070,7 +1098,6 @@ function render() {
       ${airNum != null ? `<div class="head-temp">${airNum}<small>°${airKind}</small></div>` : ""}
       <div class="head-meta">${meta}</div>
     </div>
-    ${rainHistoryLine(STATE.rain)}
     <div class="head-foot"><span class="updlbl">${icon("clock")}${esc(foot)}</span></div>`;
 
   showFreshness(fc, { daysGone: stale });
@@ -1104,10 +1131,11 @@ function render() {
       ${heatEdge(fullOf(today, top), today.ctx.isToday, now, { labels: true })}
     </section>`;
     const ru = elig.slice(1, 3);
-    html += `<div class="side">`;
     if (ru.length) {
-      html += `<h3 class="sec">${ru.every((r) => r.score >= 50) ? (today.ctx.isToday ? "Also good today" : "Also good") : "Next best"}</h3><div class="runners">${ru.map((r) => `
+      const tag = ru.every((r) => r.score >= 50) ? (today.ctx.isToday ? "Also good today" : "Also good") : "Next best";
+      html += `<div class="runners">${ru.map((r) => `
         <article class="card runner r-${r.rating.key}">
+          <span class="nl-tag">${esc(tag)}</span>
           <div class="rhead"><h4>${bname(r.b)}</h4>${pill(r)}</div>
           <p class="when sm">${icon("clock")}<b>${esc(r.window)}</b></p>
           ${beachNotice(r.b, today.day.date)}
@@ -1118,14 +1146,15 @@ function render() {
           ${heatEdge(fullOf(today, r), today.ctx.isToday, now)}
         </article>`).join("")}</div>`;
     }
-    html += `</div></div>`;
+    html += "</div>";   // .topgrid
   }
 
   if (today.ctx.isToday) {
     html += `<h3 class="sec" id="nowlater">Now vs later</h3>` + nowLater(today, results[1], now, prefs);
   }
-  if (today.ctx.isToday || stale) html += `<h3 class="sec">${stale ? "Last forecast day" : "Today"} at a glance</h3>` + todayStrip(today.day, tides, today.ctx);
+  if (today.ctx.isToday || stale) html += `<h3 class="sec">${stale ? "Last forecast day" : "Today"} at a glance</h3>` + todayStrip(today.day, tides, today.ctx, rainHistoryLine(STATE.rain));
 
+  html += `<h3 class="sec">Every beach · hour by hour</h3>` + beachSection(today, now, prefs, elig, fc);
   const ahead = results.slice(1, 4);
   if (ahead.length) {
     html += `<h3 class="sec">Next days</h3><div class="days" data-section="next_days">${ahead.map((res) => {
@@ -1148,33 +1177,10 @@ function render() {
     }).join("")}</div>`;
   }
 
-  html += `<h3 class="sec">All beaches · ${today.ctx.isToday ? "today" : esc(fmtDate(today.day.date, { weekday: "short" }))}</h3><div class="list" data-section="all_beaches">${today.picks.map((r, i) => {
-    const dogLine = r.dog ? `<p class="dogrule">${icon("dog")}<span>${esc(r.dog.text)}${r.b.dog?.source ? ` · <a href="${esc(r.b.dog.source)}" rel="noopener">source</a>` : ""}${r.b.dog?.verified === false ? " · <b>unverified, check signs</b>" : ""}</span></p>` : "";
-    const closedBadge = r.b.closed ? `<span class="badge closed">Closed for now</span>` : "";
-    const closedNote = r.b.closed ? `<div class="notice warn">${icon("dot")}<span>${esc(r.b.closedReason || closedWhy(r.b))}${r.b.closedSource ? ` · <a href="${esc(r.b.closedSource)}" rel="noopener">source</a>` : ""}</span></div>` : "";
-    return `<details class="row ${r.eligible ? "r-" + r.rating.key : "off"}${r.b.closed ? " is-closed" : ""}" data-beach="${esc(r.b.id || r.b.name)}" data-rank="${i + 1}" data-top="${r.eligible && r === elig[0] ? "yes" : "no"}" data-eligible="${r.eligible ? "yes" : "no"}">
-      <summary>
-        <span class="rname"><span class="rname-line"><b>${bname(r.b)}</b>${closedBadge}${noticeBadge(r.b, today.day.date)}</span><small>${esc(r.b.area)} · ${r.b.driveMin} min</small></span>
-        ${r.eligible ? `<span class="bar"><i style="width:${r.score}%"></i></span><span class="rs">${r.score}</span>${pill(r)}` : `<span class="why">${esc(r.filters.join(" · "))}</span>`}
-        ${r.eligible ? heatEdge(fullOf(today, r), today.ctx.isToday, now) : ""}
-      </summary>
-      <div class="rbody">
-        ${closedNote}
-        ${beachNotice(r.b, today.day.date)}
-        ${wqNotice(r.b)}
-        <p class="when sm">${icon("clock")}<b>${esc(r.window)}</b></p>
-        ${windPair(fc, today.day, r.b, now, { at: r.done ? null : r.start })}
-        ${chips(r, r.act, { ...prefs, dog: true })}
-        ${bullets(reasons(r, r.act))}
-        <ul class="notes">${(r.b.notes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-        ${dogLine}
-      </div>
-    </details>`;
-  }).join("")}</div>`;
-
-  if (today.ctx.isToday && today.all.some((R) => R.eligible)) html += `<h3 class="sec">Hour by hour · every beach</h3>` + timeline(today, now, { limit: 99, label: "Hour by hour, every beach that fits" });
   if (today.ctx.isToday) html += liveCard(fc, now);   // live station readings sit at the bottom
+  const focusBeach = document.activeElement?.matches?.("summary.tl-row") ? document.activeElement.parentElement.dataset.beach : null;
   app.innerHTML = html;
+  if (focusBeach) app.querySelector(`details[data-beach="${CSS.escape(focusBeach)}"] > summary`)?.focus({ preventScroll: true });
   afterRenderAnalytics({ today, elig, fc, now, prefs });
 
   const src = (fc.sources || []).map((s) => `<li><b>${esc(s.what)}</b>: ${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</li>`).join("");
@@ -1307,11 +1313,16 @@ function trackDataRefreshed() {
   track("data_refreshed", { display_mode: displayMode() });
 }
 function wireAnalytics() {
-  // beach row expanded in "All beaches" (toggle doesn't bubble, so capture it)
+  // beach row opened in the merged "every beach" section (toggle doesn't bubble, so capture it).
+  // STATE.open remembers open rows across re-renders; a row restored that way is not a new tap.
   $("#app").addEventListener("toggle", (e) => {
     const d = e.target;
-    if (!(d instanceof HTMLDetailsElement) || !d.open || !d.dataset.beach) return;
-    track("beach_open", { beach: d.dataset.beach, rank: +d.dataset.rank, top_pick: d.dataset.top, fits: d.dataset.eligible });
+    if (!(d instanceof HTMLDetailsElement) || !d.dataset.beach) return;
+    const open = STATE.open || (STATE.open = new Set()), id = d.dataset.beach;
+    if (!d.open) { open.delete(id); return; }
+    if (open.has(id)) return;
+    open.add(id);
+    track("beach_open", { beach: id, rank: +d.dataset.rank, top_pick: d.dataset.top, fits: d.dataset.eligible });
   }, true);
   // scroll depth 25/50/75/100, once each per page view
   let ticking = false;
