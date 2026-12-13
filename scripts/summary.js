@@ -44,7 +44,7 @@ const tides = A.buildTides(fc.days);
 const todayDay = fc.days.find((d) => d.date === now.date);
 const late = !todayDay || now.min >= Math.min(19 * 60, A.hm(todayDay.sunset || "19:30") - 30);
 const day = late ? fc.days.find((d) => d.date > now.date) : todayDay;
-const stop = (beaches.drive?.stops || [])[1] || { maxMin: 35 };   // default prefs: drive = 1 ("Nearby")
+const stop = (beaches.drive?.stops || [])[1] || { maxMin: 31 };   // default prefs: drive = 1 ("Nearby")
 
 function evalDay(act) {
   const isToday = day.date === now.date;

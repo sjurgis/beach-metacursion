@@ -3,7 +3,7 @@
 "use strict";
 
 const TZ = "Pacific/Auckland";
-const APP_VERSION = "2026-12-03";   // bump with data/version.txt when app.js/style.css/index.html change
+const APP_VERSION = "2026-12-14";   // bump with data/version.txt when app.js/style.css/index.html change
 const PREF_KEY = "snells-beach-prefs-v1";
 const DEFAULT_PREFS = { activities: ["hangout"], drive: 1, dog: false };
 const ACT = {
@@ -1011,7 +1011,7 @@ function render() {
   const app = $("#app");
   const acts = prefs.activities, act = acts[0];
   const actLabel = acts.map((a) => ACT[a].label.toLowerCase()).join(", ");
-  const stops = beaches.drive?.stops || [{ label: "Local", maxMin: 15 }, { label: "Nearby", maxMin: 35 }, { label: "Road trip", maxMin: 999 }];
+  const stops = beaches.drive?.stops || [{ label: "Local", maxMin: 15 }, { label: "Nearby", maxMin: 31 }, { label: "Road trip", maxMin: 999 }];
   const stop = stops[clamp(prefs.drive, 0, stops.length - 1)];
   $("#driveLabel").textContent = stop.maxMin >= 999 ? `${stop.label} · any distance` : `${stop.label} · ≤${stop.maxMin} min`;
 
@@ -1122,7 +1122,7 @@ function render() {
   }
 
   if (today.ctx.isToday) {
-    html += `<h3 class="sec" id="nowlater">Now vs later</h3>` + nowLater(today, results[1], now, prefs) + timeline(today, now);
+    html += `<h3 class="sec" id="nowlater">Now vs later</h3>` + nowLater(today, results[1], now, prefs);
   }
   if (today.ctx.isToday || stale) html += `<h3 class="sec">${stale ? "Last forecast day" : "Today"} at a glance</h3>` + todayStrip(today.day, tides, today.ctx);
 
