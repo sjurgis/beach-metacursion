@@ -1,19 +1,12 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-18T14:19:25+13:00",
+ "updated": "2026-12-18T15:19:40+13:00",
  "timezone": "Pacific/Auckland",
  "sources": {
   "station": "Weather Underground home stations (Algies Bay, Snells Beach, Sandspit, Mahurangi East)",
   "model": "Open-Meteo forecast, past-hour precipitation (estimate)"
  },
  "hours": [
-  {
-   "start": "2026-12-16T15:00:00+13:00",
-   "mm": 0.0,
-   "src": "station",
-   "n": 6,
-   "how": "total"
-  },
   {
    "start": "2026-12-16T16:00:00+13:00",
    "mm": 0.0,
@@ -338,39 +331,16 @@
    "src": "station",
    "n": 6,
    "how": "total"
+  },
+  {
+   "start": "2026-12-18T15:00:00+13:00",
+   "mm": 0.0,
+   "src": "station",
+   "n": 6,
+   "how": "total"
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-16T08:22:55+13:00",
-   "stations": {
-    "ISNELL2": {
-     "t": "2026-12-16T08:22:51+13:00",
-     "totalMm": 0.2,
-     "rateMmH": 0.0
-    },
-    "ISNELL1": {
-     "t": "2026-12-16T08:22:56+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW128": {
-     "t": "2026-12-16T08:22:48+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW125": {
-     "t": "2026-12-16T08:22:49+13:00",
-     "totalMm": 0.5,
-     "rateMmH": 0.0
-    },
-    "IWARKW107": {
-     "t": "2026-12-16T08:22:49+13:00",
-     "totalMm": 0.7,
-     "rateMmH": 0.0
-    }
-   }
-  },
   {
    "at": "2026-12-16T09:22:10+13:00",
    "stations": {
@@ -1901,6 +1871,41 @@
     },
     "IWARKW107": {
      "t": "2026-12-18T14:19:18+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T15:19:40+13:00",
+   "stations": {
+    "IWARKW15": {
+     "t": "2026-12-18T15:19:37+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "ISNELL2": {
+     "t": "2026-12-18T15:19:33+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "ISNELL1": {
+     "t": "2026-12-18T15:19:37+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW128": {
+     "t": "2026-12-18T15:19:35+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW125": {
+     "t": "2026-12-18T15:19:31+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW107": {
+     "t": "2026-12-18T15:19:33+13:00",
      "totalMm": 0.0,
      "rateMmH": 0.0
     }
