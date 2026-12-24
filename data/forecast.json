@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-25T04:25:09+13:00",
+ "updated": "2026-12-25T06:22:58+13:00",
  "timezone": "Pacific/Auckland",
  "location": {
   "name": "Snells Beach",
@@ -12,7 +12,7 @@
    "what": "Wind & weather (blended)",
    "name": "met.no Locationforecast (Snells Beach)",
    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-36.42&lon=174.73",
-   "issued": "2026-12-25T02:14:53+13:00"
+   "issued": "2026-12-25T06:14:58+13:00"
   },
   {
    "what": "Wind (blended), gusts, rain chance, sun, UV index",
@@ -31,7 +31,7 @@
   },
   {
    "what": "Live wind & rain (home stations)",
-   "name": "Weather Underground PWS API: Algies Bay, Snells Beach, Sandspit, Mahurangi East, Omaha Flats",
+   "name": "Weather Underground PWS API: Algies Bay, Snells Beach, Sandspit, Mahurangi East, Point Wells (Omaha), Omaha Flats",
    "url": "https://www.wunderground.com/wundermap"
   },
   {
@@ -73,8 +73,8 @@
    "slots": [
     {
      "time": "06:00",
-     "windDirDeg": 336,
-     "windKn": 1.9,
+     "windDirDeg": 337,
+     "windKn": 2.2,
      "gustKn": 2.9,
      "rainMm": 0.0,
      "rainProbPct": 0,
@@ -85,8 +85,8 @@
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       336,
-       2.4
+       338,
+       2.9
       ],
       "openmeteo": [
        337,
@@ -1798,7 +1798,7 @@
   {
    "source": "LINZ",
    "role": "primary",
-   "at": "2026-12-25T04:25:09+13:00",
+   "at": "2026-12-25T06:22:58+13:00",
    "ok": true,
    "years": [
     2026,
@@ -1823,7 +1823,7 @@
    "source": "tides4fishing",
    "role": "cross-check",
    "url": "https://tides4fishing.com/nz/auckland/mahurangi-harbour",
-   "at": "2026-12-25T04:25:09+13:00",
+   "at": "2026-12-25T06:22:58+13:00",
    "ok": true,
    "bySource": {
     "2026-12-25": "official",
@@ -1834,7 +1834,7 @@
   }
  ],
  "observations": {
-  "fetched": "2026-12-25T04:25:09+13:00",
+  "fetched": "2026-12-25T06:22:58+13:00",
   "kind": "home",
   "blend": true,
   "stations": [
@@ -1844,11 +1844,11 @@
     "kind": "home",
     "lat": -36.435,
     "lon": 174.74,
-    "time": "2026-12-25T04:25:02+13:00",
+    "time": "2026-12-25T06:22:54+13:00",
     "windKn": 0.0,
     "gustKn": 0.0,
-    "windDirDeg": 107,
-    "airC": 17.5,
+    "windDirDeg": 164,
+    "airC": 16.7,
     "pressureHpa": 1020.7,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
@@ -1861,11 +1861,11 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-25T04:24:48+13:00",
+    "time": "2026-12-25T06:22:46+13:00",
     "windKn": 0.0,
-    "gustKn": 0.6,
-    "windDirDeg": 290,
-    "airC": 16.8,
+    "gustKn": 0.0,
+    "windDirDeg": 3,
+    "airC": 16.1,
     "pressureHpa": 1015.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
@@ -1878,12 +1878,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-25T04:25:13+13:00",
-    "windKn": 0.0,
-    "gustKn": 0.0,
-    "windDirDeg": 7,
-    "airC": 17.2,
-    "pressureHpa": 1014.4,
+    "time": "2026-12-25T06:23:04+13:00",
+    "windKn": 0.4,
+    "gustKn": 1.0,
+    "windDirDeg": 353,
+    "airC": 16.8,
+    "pressureHpa": 1014.5,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL1",
@@ -1895,11 +1895,11 @@
     "kind": "home",
     "lat": -36.397,
     "lon": 174.724,
-    "time": "2026-12-25T04:24:24+13:00",
+    "time": "2026-12-25T06:22:05+13:00",
     "windKn": 0.0,
     "gustKn": 0.0,
     "windDirDeg": 242,
-    "airC": 15.9,
+    "airC": 15.3,
     "pressureHpa": 1025.0,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
@@ -1912,12 +1912,12 @@
     "kind": "home",
     "lat": -36.473,
     "lon": 174.734,
-    "time": "2026-12-25T04:25:10+13:00",
-    "windKn": 1.9,
-    "gustKn": 1.9,
-    "windDirDeg": 359,
-    "airC": 17.6,
-    "pressureHpa": 1017.0,
+    "time": "2026-12-25T06:22:49+13:00",
+    "windKn": 0.4,
+    "gustKn": 1.0,
+    "windDirDeg": 210,
+    "airC": 16.7,
+    "pressureHpa": 1016.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW125",
@@ -1929,15 +1929,32 @@
     "kind": "home",
     "lat": -36.474,
     "lon": 174.735,
-    "time": "2026-12-25T04:24:42+13:00",
+    "time": "2026-12-25T06:23:00+13:00",
     "windKn": 0.0,
     "gustKn": 0.0,
     "windDirDeg": 250,
     "airC": null,
-    "pressureHpa": 1023.1,
+    "pressureHpa": 1023.2,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW107",
+    "via": "api"
+   },
+   {
+    "id": "IWARKWOR11",
+    "name": "Point Wells (Omaha)",
+    "kind": "home",
+    "lat": -36.342522,
+    "lon": 174.759415,
+    "time": "2026-12-25T06:15:23+13:00",
+    "windKn": 0.0,
+    "gustKn": 0.0,
+    "windDirDeg": 210,
+    "airC": 13.4,
+    "pressureHpa": 1019.6,
+    "rainRateMmH": 0.0,
+    "rainTodayMm": 0.0,
+    "url": "https://www.wunderground.com/dashboard/pws/IWARKWOR11",
     "via": "api"
    },
    {
@@ -1946,12 +1963,12 @@
     "kind": "home",
     "lat": -36.34,
     "lon": 174.742,
-    "time": "2026-12-25T04:24:58+13:00",
+    "time": "2026-12-25T06:22:51+13:00",
     "windKn": 0.0,
     "gustKn": 0.0,
-    "windDirDeg": 338,
-    "airC": 15.7,
-    "pressureHpa": 1010.3,
+    "windDirDeg": 332,
+    "airC": 13.7,
+    "pressureHpa": 1010.5,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW99",
@@ -1991,30 +2008,13 @@
    },
    {
     "id": "IWARKWOR11",
-    "ok": false,
-    "method": "api",
-    "error": "PWS API observations/current URLError"
+    "ok": true,
+    "method": "api"
    },
    {
     "id": "IWARKW99",
     "ok": true,
     "method": "api"
-   },
-   {
-    "id": "IWARKWOR11",
-    "ok": false,
-    "method": "render",
-    "via": "direct",
-    "attempts": 4,
-    "tries": [
-     "200:WuNext-Preview",
-     "200:WuNext-Preview",
-     "200:WuNext-Preview",
-     "200:WuNext-Preview"
-    ],
-    "pageError": "no readings in served page (client-rendered variant)",
-    "renderS": 45,
-    "error": "render timed out"
    }
   ],
   "apiCalls": {
@@ -2022,7 +2022,7 @@
   }
  },
  "safeswim": {
-  "updated": "2026-12-25T04:25:09+13:00",
+  "updated": "2026-12-25T06:22:58+13:00",
   "source": {
    "what": "Water quality",
    "name": "Safeswim",
