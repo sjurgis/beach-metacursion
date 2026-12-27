@@ -1,19 +1,12 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-27T18:21:04+13:00",
+ "updated": "2026-12-27T19:23:43+13:00",
  "timezone": "Pacific/Auckland",
  "sources": {
   "station": "Weather Underground home stations (Algies Bay, Snells Beach, Sandspit, Mahurangi East)",
   "model": "Open-Meteo forecast, past-hour precipitation (estimate)"
  },
  "hours": [
-  {
-   "start": "2026-12-25T19:00:00+13:00",
-   "mm": 0.0,
-   "src": "station",
-   "n": 6,
-   "how": "total"
-  },
   {
    "start": "2026-12-25T20:00:00+13:00",
    "mm": 0.0,
@@ -338,79 +331,16 @@
    "src": "station",
    "n": 5,
    "how": "total"
+  },
+  {
+   "start": "2026-12-27T19:00:00+13:00",
+   "mm": 0.0,
+   "src": "station",
+   "n": 5,
+   "how": "total"
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-25T12:21:13+13:00",
-   "stations": {
-    "IWARKW15": {
-     "t": "2026-12-25T12:21:17+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL2": {
-     "t": "2026-12-25T12:20:46+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL1": {
-     "t": "2026-12-25T12:21:12+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW128": {
-     "t": "2026-12-25T12:20:31+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW125": {
-     "t": "2026-12-25T12:21:09+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW107": {
-     "t": "2026-12-25T12:21:08+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    }
-   }
-  },
-  {
-   "at": "2026-12-25T13:23:39+13:00",
-   "stations": {
-    "IWARKW15": {
-     "t": "2026-12-25T13:23:41+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL2": {
-     "t": "2026-12-25T13:22:46+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL1": {
-     "t": "2026-12-25T13:23:36+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW128": {
-     "t": "2026-12-25T13:22:57+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW125": {
-     "t": "2026-12-25T13:23:37+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW107": {
-     "t": "2026-12-25T13:23:45+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    }
-   }
-  },
   {
    "at": "2026-12-25T14:24:49+13:00",
    "stations": {
@@ -1916,6 +1846,36 @@
     },
     "IWARKW107": {
      "t": "2026-12-27T18:21:09+13:00",
+     "totalMm": 1.5,
+     "rateMmH": 0.0
+    }
+   }
+  },
+  {
+   "at": "2026-12-27T19:23:43+13:00",
+   "stations": {
+    "IWARKW15": {
+     "t": "2026-12-27T19:23:37+13:00",
+     "totalMm": 1.5,
+     "rateMmH": 0.0
+    },
+    "ISNELL1": {
+     "t": "2026-12-27T19:23:46+13:00",
+     "totalMm": 0.3,
+     "rateMmH": 0.0
+    },
+    "IWARKW128": {
+     "t": "2026-12-27T19:23:32+13:00",
+     "totalMm": 0.0,
+     "rateMmH": 0.0
+    },
+    "IWARKW125": {
+     "t": "2026-12-27T19:23:46+13:00",
+     "totalMm": 1.8,
+     "rateMmH": 0.0
+    },
+    "IWARKW107": {
+     "t": "2026-12-27T19:23:37+13:00",
      "totalMm": 1.5,
      "rateMmH": 0.0
     }
