@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-27T17:20:19+13:00",
+ "updated": "2026-12-27T18:21:04+13:00",
  "timezone": "Pacific/Auckland",
  "location": {
   "name": "Snells Beach",
@@ -12,7 +12,7 @@
    "what": "Wind & weather (blended)",
    "name": "met.no Locationforecast (Snells Beach)",
    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-36.42&lon=174.73",
-   "issued": "2026-12-27T14:15:22+13:00"
+   "issued": "2026-12-27T18:17:43+13:00"
   },
   {
    "what": "Wind (blended), gusts, rain chance, sun, UV index",
@@ -263,8 +263,8 @@
     },
     {
      "time": "16:00",
-     "windDirDeg": 19,
-     "windKn": 9.9,
+     "windDirDeg": 20,
+     "windKn": 8.4,
      "gustKn": 19.6,
      "rainMm": 0.0,
      "rainProbPct": 88,
@@ -272,12 +272,8 @@
      "airC": 24.2,
      "cloudPct": 61,
      "sky": "partly",
-     "src": "metno+openmeteo",
+     "src": "openmeteo",
      "models": {
-      "metno": [
-       18,
-       11.5
-      ],
       "openmeteo": [
        20,
        8.4
@@ -286,20 +282,20 @@
     },
     {
      "time": "17:00",
-     "windDirDeg": 19,
-     "windKn": 9.7,
+     "windDirDeg": 18,
+     "windKn": 9.6,
      "gustKn": 18.9,
      "rainMm": 0.0,
      "rainProbPct": 86,
      "uvIndex": 4.8,
-     "airC": 22.9,
-     "cloudPct": 41,
+     "airC": 23.8,
+     "cloudPct": 42,
      "sky": "partly",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       18,
-       11.3
+       17,
+       11.1
       ],
       "openmeteo": [
        20,
@@ -309,8 +305,8 @@
     },
     {
      "time": "18:00",
-     "windDirDeg": 17,
-     "windKn": 10.2,
+     "windDirDeg": 16,
+     "windKn": 10.0,
      "gustKn": 19.6,
      "rainMm": 0.0,
      "rainProbPct": 80,
@@ -321,8 +317,8 @@
      "src": "metno+openmeteo",
      "models": {
       "metno": [
-       16,
-       10.9
+       15,
+       10.6
       ],
       "openmeteo": [
        17,
@@ -1757,7 +1753,7 @@
   {
    "source": "LINZ",
    "role": "primary",
-   "at": "2026-12-27T17:20:19+13:00",
+   "at": "2026-12-27T18:21:04+13:00",
    "ok": true,
    "years": [
     2026,
@@ -1782,7 +1778,7 @@
    "source": "tides4fishing",
    "role": "cross-check",
    "url": "https://tides4fishing.com/nz/auckland/mahurangi-harbour",
-   "at": "2026-12-27T17:20:19+13:00",
+   "at": "2026-12-27T18:21:04+13:00",
    "ok": true,
    "bySource": {
     "2026-12-27": "official",
@@ -1793,7 +1789,7 @@
   }
  ],
  "observations": {
-  "fetched": "2026-12-27T17:20:19+13:00",
+  "fetched": "2026-12-27T18:21:04+13:00",
   "kind": "home",
   "blend": true,
   "stations": [
@@ -1803,11 +1799,11 @@
     "kind": "home",
     "lat": -36.435,
     "lon": 174.74,
-    "time": "2026-12-27T17:20:10+13:00",
-    "windKn": 11.8,
-    "gustKn": 17.3,
-    "windDirDeg": 12,
-    "airC": 23.3,
+    "time": "2026-12-27T18:20:57+13:00",
+    "windKn": 9.3,
+    "gustKn": 13.0,
+    "windDirDeg": 29,
+    "airC": 22.8,
     "pressureHpa": 1025.7,
     "rainRateMmH": 0.0,
     "rainTodayMm": 1.5,
@@ -1820,12 +1816,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-27T17:20:18+13:00",
-    "windKn": 2.3,
+    "time": "2026-12-27T18:21:06+13:00",
+    "windKn": 1.9,
     "gustKn": 3.9,
-    "windDirDeg": 10,
-    "airC": 23.2,
-    "pressureHpa": 1019.7,
+    "windDirDeg": 53,
+    "airC": 23.0,
+    "pressureHpa": 1019.5,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.3,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL1",
@@ -1837,12 +1833,12 @@
     "kind": "home",
     "lat": -36.397,
     "lon": 174.724,
-    "time": "2026-12-27T17:20:00+13:00",
-    "windKn": 1.6,
+    "time": "2026-12-27T18:21:02+13:00",
+    "windKn": 1.7,
     "gustKn": 1.9,
-    "windDirDeg": 45,
-    "airC": 22.7,
-    "pressureHpa": 1030.2,
+    "windDirDeg": 351,
+    "airC": 22.4,
+    "pressureHpa": 1029.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW128",
@@ -1854,12 +1850,12 @@
     "kind": "home",
     "lat": -36.473,
     "lon": 174.734,
-    "time": "2026-12-27T17:20:18+13:00",
-    "windKn": 7.8,
-    "gustKn": 9.0,
-    "windDirDeg": 38,
-    "airC": 22.6,
-    "pressureHpa": 1022.1,
+    "time": "2026-12-27T18:21:06+13:00",
+    "windKn": 3.7,
+    "gustKn": 5.1,
+    "windDirDeg": 58,
+    "airC": 22.3,
+    "pressureHpa": 1021.7,
     "rainRateMmH": 0.0,
     "rainTodayMm": 1.8,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW125",
@@ -1871,12 +1867,12 @@
     "kind": "home",
     "lat": -36.474,
     "lon": 174.735,
-    "time": "2026-12-27T17:20:23+13:00",
-    "windKn": 1.9,
-    "gustKn": 1.9,
-    "windDirDeg": 326,
+    "time": "2026-12-27T18:21:09+13:00",
+    "windKn": 2.2,
+    "gustKn": 3.9,
+    "windDirDeg": 275,
     "airC": null,
-    "pressureHpa": 1028.4,
+    "pressureHpa": 1027.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 1.5,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW107",
@@ -1888,12 +1884,12 @@
     "kind": "home",
     "lat": -36.342522,
     "lon": 174.759415,
-    "time": "2026-12-27T17:15:19+13:00",
-    "windKn": 9.6,
-    "gustKn": 12.1,
+    "time": "2026-12-27T18:15:25+13:00",
+    "windKn": 7.0,
+    "gustKn": 13.0,
     "windDirDeg": 210,
-    "airC": 20.4,
-    "pressureHpa": 1025.1,
+    "airC": 19.8,
+    "pressureHpa": 1024.4,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKWOR11",
@@ -1905,12 +1901,12 @@
     "kind": "home",
     "lat": -36.34,
     "lon": 174.742,
-    "time": "2026-12-27T17:20:12+13:00",
-    "windKn": 1.9,
+    "time": "2026-12-27T18:21:00+13:00",
+    "windKn": 2.5,
     "gustKn": 4.3,
-    "windDirDeg": 94,
-    "airC": 22.4,
-    "pressureHpa": 1016.2,
+    "windDirDeg": 341,
+    "airC": 24.2,
+    "pressureHpa": 1015.7,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.3,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW99",
@@ -1981,7 +1977,7 @@
   }
  },
  "safeswim": {
-  "updated": "2026-12-27T17:20:19+13:00",
+  "updated": "2026-12-27T18:21:04+13:00",
   "source": {
    "what": "Water quality",
    "name": "Safeswim",
