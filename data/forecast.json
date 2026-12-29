@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-29T14:22:10+13:00",
+ "updated": "2026-12-29T15:21:47+13:00",
  "timezone": "Pacific/Auckland",
  "location": {
   "name": "Snells Beach",
@@ -201,8 +201,8 @@
     },
     {
      "time": "13:00",
-     "windDirDeg": 267,
-     "windKn": 13.1,
+     "windDirDeg": 271,
+     "windKn": 12.4,
      "gustKn": 24.7,
      "rainMm": 0.2,
      "rainProbPct": 96,
@@ -210,12 +210,8 @@
      "airC": 24.0,
      "cloudPct": 100,
      "sky": "rain",
-     "src": "metno+openmeteo",
+     "src": "openmeteo",
      "models": {
-      "metno": [
-       264,
-       13.8
-      ],
       "openmeteo": [
        271,
        12.4
@@ -225,19 +221,19 @@
     {
      "time": "14:00",
      "windDirDeg": 265,
-     "windKn": 13.5,
+     "windKn": 13.6,
      "gustKn": 25.3,
      "rainMm": 0.2,
      "rainProbPct": 97,
      "uvIndex": 6.6,
-     "airC": 23.5,
+     "airC": 23.9,
      "cloudPct": 100,
      "sky": "rain",
      "src": "metno+openmeteo",
      "models": {
       "metno": [
        264,
-       14.1
+       14.4
       ],
       "openmeteo": [
        267,
@@ -260,7 +256,7 @@
      "models": {
       "metno": [
        265,
-       13.9
+       14.0
       ],
       "openmeteo": [
        266,
@@ -1765,7 +1761,7 @@
   {
    "source": "LINZ",
    "role": "primary",
-   "at": "2026-12-29T14:22:10+13:00",
+   "at": "2026-12-29T15:21:47+13:00",
    "ok": true,
    "years": [
     2026,
@@ -1790,7 +1786,7 @@
    "source": "tides4fishing",
    "role": "cross-check",
    "url": "https://tides4fishing.com/nz/auckland/mahurangi-harbour",
-   "at": "2026-12-29T14:22:10+13:00",
+   "at": "2026-12-29T15:21:47+13:00",
    "ok": true,
    "bySource": {
     "2026-12-29": "official",
@@ -1801,7 +1797,7 @@
   }
  ],
  "observations": {
-  "fetched": "2026-12-29T14:22:10+13:00",
+  "fetched": "2026-12-29T15:21:47+13:00",
   "kind": "home",
   "blend": true,
   "stations": [
@@ -1811,11 +1807,11 @@
     "kind": "home",
     "lat": -36.435,
     "lon": 174.74,
-    "time": "2026-12-29T14:22:14+13:00",
-    "windKn": 3.5,
-    "gustKn": 4.3,
-    "windDirDeg": 299,
-    "airC": 24.4,
+    "time": "2026-12-29T15:21:41+13:00",
+    "windKn": 10.4,
+    "gustKn": 13.0,
+    "windDirDeg": 250,
+    "airC": 24.5,
     "pressureHpa": 1019.0,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
@@ -1828,12 +1824,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-29T14:21:24+13:00",
-    "windKn": 1.0,
-    "gustKn": 1.4,
-    "windDirDeg": 302,
-    "airC": 25.7,
-    "pressureHpa": 1014.2,
+    "time": "2026-12-29T15:21:24+13:00",
+    "windKn": 4.7,
+    "gustKn": 7.0,
+    "windDirDeg": 257,
+    "airC": 24.8,
+    "pressureHpa": 1013.9,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL2",
@@ -1845,12 +1841,12 @@
     "kind": "home",
     "lat": -36.415,
     "lon": 174.726,
-    "time": "2026-12-29T14:22:05+13:00",
-    "windKn": 4.1,
-    "gustKn": 5.1,
-    "windDirDeg": 325,
-    "airC": 24.9,
-    "pressureHpa": 1012.8,
+    "time": "2026-12-29T15:21:49+13:00",
+    "windKn": 2.7,
+    "gustKn": 2.9,
+    "windDirDeg": 332,
+    "airC": 24.5,
+    "pressureHpa": 1012.3,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/ISNELL1",
@@ -1862,12 +1858,12 @@
     "kind": "home",
     "lat": -36.397,
     "lon": 174.724,
-    "time": "2026-12-29T14:22:09+13:00",
-    "windKn": 0.6,
-    "gustKn": 1.0,
-    "windDirDeg": 34,
-    "airC": 24.9,
-    "pressureHpa": 1023.4,
+    "time": "2026-12-29T15:21:08+13:00",
+    "windKn": 1.6,
+    "gustKn": 1.9,
+    "windDirDeg": 290,
+    "airC": 23.9,
+    "pressureHpa": 1023.0,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW128",
@@ -1879,15 +1875,32 @@
     "kind": "home",
     "lat": -36.473,
     "lon": 174.734,
-    "time": "2026-12-29T14:22:09+13:00",
-    "windKn": 5.2,
+    "time": "2026-12-29T15:21:49+13:00",
+    "windKn": 7.4,
     "gustKn": 9.0,
-    "windDirDeg": 224,
-    "airC": 23.1,
-    "pressureHpa": 1015.0,
+    "windDirDeg": 271,
+    "airC": 23.6,
+    "pressureHpa": 1014.8,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW125",
+    "via": "api"
+   },
+   {
+    "id": "IWARKW107",
+    "name": "Mahurangi East",
+    "kind": "home",
+    "lat": -36.474,
+    "lon": 174.735,
+    "time": "2026-12-29T15:21:32+13:00",
+    "windKn": 1.0,
+    "gustKn": 1.0,
+    "windDirDeg": 273,
+    "airC": null,
+    "pressureHpa": 1021.0,
+    "rainRateMmH": 0.0,
+    "rainTodayMm": 0.0,
+    "url": "https://www.wunderground.com/dashboard/pws/IWARKW107",
     "via": "api"
    },
    {
@@ -1896,11 +1909,11 @@
     "kind": "home",
     "lat": -36.342522,
     "lon": 174.759415,
-    "time": "2026-12-29T14:15:54+13:00",
-    "windKn": 1.7,
-    "gustKn": 10.4,
+    "time": "2026-12-29T15:15:00+13:00",
+    "windKn": 5.2,
+    "gustKn": 13.9,
     "windDirDeg": 210,
-    "airC": 22.8,
+    "airC": 23.5,
     "pressureHpa": 1017.6,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
@@ -1913,12 +1926,12 @@
     "kind": "home",
     "lat": -36.34,
     "lon": 174.742,
-    "time": "2026-12-29T14:22:06+13:00",
-    "windKn": 2.7,
-    "gustKn": 4.3,
-    "windDirDeg": 233,
-    "airC": 25.2,
-    "pressureHpa": 1009.0,
+    "time": "2026-12-29T15:21:50+13:00",
+    "windKn": 0.2,
+    "gustKn": 2.2,
+    "windDirDeg": 234,
+    "airC": 27.0,
+    "pressureHpa": 1008.5,
     "rainRateMmH": 0.0,
     "rainTodayMm": 0.0,
     "url": "https://www.wunderground.com/dashboard/pws/IWARKW99",
@@ -1953,9 +1966,8 @@
    },
    {
     "id": "IWARKW107",
-    "ok": false,
-    "method": "api",
-    "error": "no wind in latest reading"
+    "ok": true,
+    "method": "api"
    },
    {
     "id": "IWARKWOR11",
@@ -1966,22 +1978,6 @@
     "id": "IWARKW99",
     "ok": true,
     "method": "api"
-   },
-   {
-    "id": "IWARKW107",
-    "ok": false,
-    "method": "render",
-    "via": "direct",
-    "attempts": 4,
-    "tries": [
-     "200:WuNext-Preview",
-     "200:WuNext-Preview",
-     "200:WuNext-Preview",
-     "200:WuNext-Preview"
-    ],
-    "pageError": "no readings in served page (client-rendered variant)",
-    "renderS": 45,
-    "error": "render timed out"
    }
   ],
   "apiCalls": {
@@ -1989,7 +1985,7 @@
   }
  },
  "safeswim": {
-  "updated": "2026-12-29T14:22:10+13:00",
+  "updated": "2026-12-29T15:21:47+13:00",
   "source": {
    "what": "Water quality",
    "name": "Safeswim",
