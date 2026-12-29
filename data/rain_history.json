@@ -1,19 +1,12 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-30T09:25:04+13:00",
+ "updated": "2026-12-30T10:26:44+13:00",
  "timezone": "Pacific/Auckland",
  "sources": {
   "station": "Weather Underground home stations (Algies Bay, Snells Beach, Sandspit, Mahurangi East)",
   "model": "Open-Meteo forecast, past-hour precipitation (estimate)"
  },
  "hours": [
-  {
-   "start": "2026-12-28T10:00:00+13:00",
-   "mm": 0.0,
-   "src": "station",
-   "n": 6,
-   "how": "total"
-  },
   {
    "start": "2026-12-28T11:00:00+13:00",
    "mm": 0.0,
@@ -334,48 +327,20 @@
   },
   {
    "start": "2026-12-30T09:00:00+13:00",
-   "mm": 0.0,
+   "mm": 1.8,
+   "src": "station",
+   "n": 6,
+   "how": "total"
+  },
+  {
+   "start": "2026-12-30T10:00:00+13:00",
+   "mm": 2.5,
    "src": "station",
    "n": 6,
    "how": "total"
   }
  ],
  "runs": [
-  {
-   "at": "2026-12-28T04:24:26+13:00",
-   "stations": {
-    "IWARKW15": {
-     "t": "2026-12-28T04:24:24+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL2": {
-     "t": "2026-12-28T04:23:31+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "ISNELL1": {
-     "t": "2026-12-28T04:24:17+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW128": {
-     "t": "2026-12-28T04:24:10+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW125": {
-     "t": "2026-12-28T04:24:18+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    },
-    "IWARKW107": {
-     "t": "2026-12-28T04:24:26+13:00",
-     "totalMm": 0.0,
-     "rateMmH": 0.0
-    }
-   }
-  },
   {
    "at": "2026-12-28T06:21:59+13:00",
    "stations": {
@@ -1811,6 +1776,41 @@
     },
     "IWARKW107": {
      "t": "2026-12-30T09:25:02+13:00",
+     "totalMm": 0.3,
+     "rateMmH": 0.0
+    }
+   }
+  },
+  {
+   "at": "2026-12-30T10:26:44+13:00",
+   "stations": {
+    "IWARKW15": {
+     "t": "2026-12-30T10:26:45+13:00",
+     "totalMm": 30.0,
+     "rateMmH": 0.0
+    },
+    "ISNELL2": {
+     "t": "2026-12-30T10:26:19+13:00",
+     "totalMm": 29.2,
+     "rateMmH": 3.3
+    },
+    "ISNELL1": {
+     "t": "2026-12-30T10:26:38+13:00",
+     "totalMm": 23.8,
+     "rateMmH": 4.2
+    },
+    "IWARKW128": {
+     "t": "2026-12-30T10:26:42+13:00",
+     "totalMm": 20.3,
+     "rateMmH": 0.0
+    },
+    "IWARKW125": {
+     "t": "2026-12-30T10:26:48+13:00",
+     "totalMm": 28.2,
+     "rateMmH": 0.0
+    },
+    "IWARKW107": {
+     "t": "2026-12-30T10:26:49+13:00",
      "totalMm": 0.3,
      "rateMmH": 0.0
     }
